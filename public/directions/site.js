@@ -63,7 +63,6 @@ if (lang === 'ru') {
 
 const fire = document.querySelector('[data-motion-src]');
 if (fire && !reducedMotion.matches) {
-  fire.addEventListener('playing', () => fire.classList.add('playing'), { once: true });
   fire.src = fire.dataset.motionSrc;
   fire.play().catch(() => {});
   reducedMotion.addEventListener('change', event => {

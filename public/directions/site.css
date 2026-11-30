@@ -68,7 +68,8 @@ img, iframe { display: block; max-width: 100%; }
 }
 .cv-hero::after, .pyro-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(0deg, #07080b 0%, transparent 53%),linear-gradient(90deg,#07080b 0%,transparent 62%); }
 .raven-scene { position: absolute; z-index: -1; right: max(2vw, calc((100vw - 92rem) / 2)); top: 10%; width: clamp(19rem, 62vw, 60rem); height: 80%; pointer-events: none; }
-.raven-branch { position: absolute; left: 8%; top: 59%; width: 93%; }
+.raven-branch { position: absolute; left: 8%; top: 56%; width: 93%; }
+#cv-title:focus { outline: none; }
 .raven-bird { position: absolute; bottom: 39%; left: 42%; width: 34%; transform-origin: center bottom; }
 .raven-bird img { position: absolute; bottom: 0; left: 50%; width: 100%; max-width: none; transform: translateX(-50%); }
 .raven-bird .flight, .raven-bird .brake { width: 156%; opacity: 0; }
@@ -99,16 +100,12 @@ img, iframe { display: block; max-width: 100%; }
 .pyro-hero h1 { font-size: clamp(3rem, 11.75vw, 10.75rem); }
 .pyro-fire { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .pyro-fire video { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
-.pyro-fire .playing { animation: fire-color 4.7s ease-in-out both; }
-@keyframes fire-color {
-  0% { filter: hue-rotate(0deg) saturate(1.1); }
-  100% { filter: hue-rotate(-132deg) saturate(1.5) brightness(1.22); }
-}
 .pyro-services { background: #111217; }
 .pyro-services .cards { margin-top: 2rem; }
 @media (max-width: 48rem) {
   .section-grid, .cards { grid-template-columns: minmax(0,1fr); }
   .raven-scene { right: -7%; top: 12%; width: 95%; height: 65%; }
+  .raven-branch { top: 58%; }
   .hero { min-height: min(49rem, 90svh); }
   .pyro-fire video { object-position: 76% center; }
   .hero-copy { padding-bottom: 3.8rem; }
