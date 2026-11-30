@@ -11,48 +11,141 @@
   <link rel="icon" href="/global/site-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
-  <script>if (new URLSearchParams(location.search).get('lang') === 'ru') document.documentElement.lang = 'ru';</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&amp;display=swap" rel="stylesheet">
+  <script>
+    const root = document.documentElement;
+    if (new URLSearchParams(location.search).get('lang') === 'ru') root.lang = 'ru';
+    root.classList.add('js');
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('loading');
+  </script>
   <link rel="stylesheet" href="/directions/site.css">
   <script src="/directions/site.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="https://raven-custom.com/" data-localize><img src="/global/logo.png" width="28" height="28" alt="">Raven Custom Works</a>
-    <nav aria-label="Raven Custom Works">
-      <a href="#services"><span lang="ru">Услуги</span><span lang="en">Services</span></a><a href="#contact"><span lang="ru">Контакты</span><span lang="en">Contact</span></a>
-      <div class="languages">
-        <a aria-label="Русский" href="?lang=ru" data-lang="ru" hreflang="ru">RU</a>
-        <a aria-label="English" href="?lang=en" data-lang="en" hreflang="en">EN</a>
-      </div>
-    </nav>
+<div class="loader k-pyrotech" id="loader">
+  <video class="loader-pyro-video" muted playsinline preload="none" poster="/pyrotech/fire.webp" aria-hidden="true"></video>
+<div class="loader-mark" aria-hidden="true">
+  <div class="loader-logo">
+    <svg class="loader-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45"/></svg>
+    <img class="mark" src="/directions/raven.svg" alt="" width="1028" height="934">
   </div>
-</header>
+  <div class="loader-word"><span>Pyrotech</span></div>
+</div>
+  <button class="btn btn-secondary loader-skip" type="button"><span lang="ru">Пропустить заставку</span><span lang="en">Skip intro</span></button>
+  <div class="loader-foot mono" aria-hidden="true"><span>Raven Custom</span><div class="loader-bar"><span></span></div><span class="loader-count" id="loaderCount">000</span></div>
+  <div class="loader-panel" aria-hidden="true"><img src="/directions/raven.svg" alt="" width="1028" height="934"></div>
+</div>
+<nav class="menu auto" id="menu">
+  <div class="menu-header">
+    <span class="menu-logo"><img src="/directions/raven.svg" alt="" width="1028" height="934">Raven Custom Pyrotech</span>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+      <span class="menu-hamburger-icon"><span class="menu-item"></span><span class="menu-item"></span></span>
+    </button>
+  </div>
+  <div class="menu-overlay" id="main-menu">
+    <nav class="menu-nav" aria-label="Raven Custom Works"><ul><li><a href="https://raven-custom.com/" data-localize><span><span lang="ru">Главная</span><span lang="en">Home</span></span></a></li><li><a href="#about"><span><span lang="ru">Услуги</span><span lang="en">Services</span></span></a></li><li><a href="#contact"><span><span lang="ru">Контакты</span><span lang="en">Contact</span></span></a></li></ul></nav>
+    <div class="menu-footer">
+      <div class="menu-col">
+        <a href="https://t.me/raven_help" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Telegram</a>
+        <a href="mailto:info@raven-custom.com"><span aria-hidden="true">▶</span>E-mail</a>
+        <a class="lang-switch" href="?lang=ru"><span aria-hidden="true">▶</span><span lang="ru">English</span><span lang="en">Русский</span></a>
+      </div>
+      <div class="menu-col">
+        <a href="https://raven-custom-saber.com/" data-localize><span aria-hidden="true">▶</span>Saber</a><a href="/cv/" data-localize><span aria-hidden="true">▶</span>CV</a><a href="https://aegis.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Aegis</a><a href="https://studio.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Studio</a><a href="https://cosplay.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Cosplay</a><a href="https://ai.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>AI</a>
+      </div>
+      <div class="menu-time" data-clock>--:--:-- LOCAL</div>
+    </div>
+  </div>
+</nav>
 <main>
-  <section class="hero pyro-hero" aria-labelledby="pyro-title">
-    <div class="pyro-fire" aria-hidden="true"><video muted playsinline preload="none" poster="/pyrotech/fire.webp" width="960" height="480" data-motion-src="/pyrotech/fire.mp4"></video></div>
-    <div class="wrap hero-copy">
-      <p class="eyebrow">Raven Custom</p>
-      <h1 id="pyro-title" aria-label="Raven Custom Pyrotech">Pyrotech</h1>
-      <p class="hero-lead"><span lang="ru">Огневые и пиротехнические эффекты для сцены, событий и съёмок.</span><span lang="en">Flame and pyrotechnic effects for live shows, events, and film.</span></p>
-      <div class="hero-actions"><a href="#contact" class="button primary"><span lang="ru">Обсудить проект</span><span lang="en">Discuss a project</span></a></div>
+
+  <section class="ai-hero pyro-hero" id="top" aria-labelledby="pyro-title">
+    <div class="ai-left">
+      <div class="ai-top reveal">
+        <a class="ai-logo" href="https://raven-custom.com/" data-localize><img src="/directions/raven.svg" alt="" width="1028" height="934">Raven Custom Pyrotech</a>
+        <button class="ai-dotsbtn" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="split-menu"><i></i><i></i><i></i><i></i></button>
+      </div>
+      <div class="ai-menu" id="split-menu">
+        <nav class="ai-menu-nav" aria-label="Raven Custom Works"><ul><li><a href="https://raven-custom.com/" data-localize><span><span lang="ru">Главная</span><span lang="en">Home</span></span></a></li><li><a href="#about"><span><span lang="ru">Услуги</span><span lang="en">Services</span></span></a></li><li><a href="#contact"><span><span lang="ru">Контакты</span><span lang="en">Contact</span></span></a></li></ul></nav>
+        <div class="ai-menu-foot">
+      <div class="menu-col">
+        <a href="https://t.me/raven_help" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Telegram</a>
+        <a href="mailto:info@raven-custom.com"><span aria-hidden="true">▶</span>E-mail</a>
+        <a class="lang-switch" href="?lang=ru"><span aria-hidden="true">▶</span><span lang="ru">English</span><span lang="en">Русский</span></a>
+      </div>
+      <div class="menu-col">
+        <a href="https://raven-custom-saber.com/" data-localize><span aria-hidden="true">▶</span>Saber</a><a href="/cv/" data-localize><span aria-hidden="true">▶</span>CV</a><a href="https://aegis.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Aegis</a><a href="https://studio.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Studio</a><a href="https://cosplay.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Cosplay</a><a href="https://ai.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>AI</a>
+      </div>
+      <div class="menu-time" data-clock>--:--:-- LOCAL</div>
+    </div>
+      </div>
+      <div class="ai-main">
+        <h1 class="reveal d1" id="pyro-title" tabindex="-1">
+          <span lang="ru">Огневые эффекты<br><em>для сцены и съёмок</em></span><span lang="en">Flame effects<br><em>for stage and film</em></span>
+        </h1>
+        <p class="md lead reveal d2"><span lang="ru">Разрабатываем пиротехнические эффекты под сценарий, площадку и задачу команды. Для концертов, выступлений и съёмок.</span><span lang="en">We design pyrotechnic effects around your cues, venue, and production needs. For concerts, live shows, and film.</span></p>
+        <div class="actions reveal d3"><a href="#contact" class="btn btn-primary"><span lang="ru">Обсудить проект</span><span lang="en">Discuss a project</span></a></div>
+      </div>
+      <div class="ai-bottom reveal d3" aria-hidden="true">
+        <p class="mono"><span lang="ru">Что делаем</span><span lang="en">What we do</span></p>
+        <div class="ai-marquee"><div class="ai-marquee-track"><span><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span><span><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span></div></div>
+      </div>
+    </div>
+    <div class="ai-right">
+      <div class="pyro-stage" aria-hidden="true">
+        <video muted playsinline preload="none" poster="/pyrotech/fire.webp" width="960" height="480"></video>
+      </div>
     </div>
   </section>
-  <div class="pyro-services">
-    <section class="wrap section" id="services" aria-labelledby="services-title">
-      <h2 id="services-title"><span lang="ru">Что делаем</span><span lang="en">What We Do</span></h2>
-      <div class="cards"><article class="card"><h3><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></h3><p><span lang="ru">Огневые акценты для концертов, выступлений и специальных событий. Подбираем эффект под сцену и момент в программе.</span><span lang="en">Flame accents for concerts, live performances, and special events. We plan effects around the stage and the timing of the show.</span></p></article><article class="card"><h3><span lang="ru">Эффекты для съёмок</span><span lang="en">Effects for camera</span></h3><p><span lang="ru">Подбираем практические эффекты под кадр. Обсуждаем с командой цвет, момент появления и условия на площадке.</span><span lang="en">Practical effects tailored to the shot. We coordinate color, timing, and location requirements with the production crew.</span></p></article><article class="card"><h3><span lang="ru">Подготовка постановки</span><span lang="en">Production planning</span></h3><p><span lang="ru">Изучаем площадку, согласуем сценарий с организаторами и заранее определяем условия безопасного проведения работ.</span><span lang="en">We review the venue, agree on cues with organizers, and establish safety requirements before the event.</span></p></article></div>
-    </section>
-  </div>
-    <section class="wrap section section-grid" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title"><span lang="ru">Обсудим проект</span><span lang="en">Let’s Talk</span></h2>
-    <div><p><span lang="ru">Расскажите, что планируется, где пройдёт мероприятие или съёмка и когда нужен эффект. Если есть референсы, приложите их к сообщению.</span><span lang="en">Tell us what you are planning, where the event or shoot will take place, and when you need the effect. Send any visual references you already have.</span></p><div class="links"><a href="mailto:info@raven-custom.com?subject=Raven%20Custom%20Pyrotech" class="button primary"><span lang="ru">Написать на e-mail</span><span lang="en">Send an email</span></a><a href="https://t.me/raven_help" class="button">Telegram</a></div></div>
-  </section>
 
+  <section class="about pyro-about" id="about">
+    <div class="container">
+      <div class="about-head">
+        <h2 class="reveal"><span lang="ru">Услуги</span><span lang="en">Services</span></h2>
+        <p class="md reveal d1"><span lang="ru">Подбираем эффект под площадку и обсуждаем с командой, как он будет смотреться в кадре или на сцене.</span><span lang="en">We choose effects to suit the venue and work with your team on how they will look on camera or on stage.</span></p>
+      </div>
+      <div class="cards"><article class="card reveal d0"><p class="mono">( 01 )</p><div><h4><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></h4><p><span lang="ru">Огневые акценты для концертов, выступлений и специальных событий. Подбираем эффект под сцену и момент в программе.</span><span lang="en">Flame accents for concerts, live performances, and special events. We plan effects around the stage and the timing of the show.</span></p></div></article><article class="card reveal d1"><p class="mono">( 02 )</p><div><h4><span lang="ru">Эффекты для съёмок</span><span lang="en">Effects for camera</span></h4><p><span lang="ru">Подбираем практические эффекты под кадр. Обсуждаем с командой цвет, момент появления и условия на площадке.</span><span lang="en">Practical effects tailored to the shot. We coordinate color, timing, and location requirements with the production crew.</span></p></div></article><article class="card reveal d2"><p class="mono">( 03 )</p><div><h4><span lang="ru">Подготовка постановки</span><span lang="en">Production planning</span></h4><p><span lang="ru">Изучаем площадку, согласуем сценарий с организаторами и заранее определяем условия безопасного проведения работ.</span><span lang="en">We review the venue, agree on cues with organizers, and establish safety requirements before the event.</span></p></div></article></div>
+    </div>
+  </section>
+  <div class="strip" aria-hidden="true"><div class="strip-track"><span class="skill"><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span class="skill"><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span class="skill"><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span class="skill"><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span><span class="skill"><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span class="skill"><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span class="skill"><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span class="skill"><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span></div></div>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div>
+        <h2 class="reveal"><span lang="ru">Обсудим проект</span><span lang="en">Let’s talk</span></h2>
+        <p class="md note reveal d1"><span lang="ru">Расскажите, где и когда пройдёт мероприятие или съёмка и какой эффект нужен. Если есть референсы, приложите их к сообщению.</span><span lang="en">Tell us where and when the event or shoot will take place and what effect you have in mind. Send any references you already have.</span></p>
+      </div>
+      <div class="links reveal d2">
+        <a class="cl" href="mailto:info@raven-custom.com?subject=Raven%20Custom%20Pyrotech"><span><span class="mono">E-mail</span><strong>info@raven-custom.com</strong></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="cl" href="https://t.me/raven_help" target="_blank" rel="noopener"><span><span class="mono">Telegram</span><strong>@raven_help</strong></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="cl" href="https://raven-custom.com/" data-localize><span><span class="mono"><span lang="ru">Главный портал</span><span lang="en">Main portal</span></span><strong>raven-custom.com</strong></span><span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap"><span>Raven Custom Pyrotech</span><a href="https://raven-custom.com/#directions" data-localize><span lang="ru">Все направления</span><span lang="en">All services</span></a><a href="mailto:info@raven-custom.com">info@raven-custom.com</a></div>
+<footer>
+  <div class="container">
+    <p class="mono label"><span lang="ru">Общий e-mail</span><span lang="en">General e-mail</span></p>
+    <a class="footer-email" href="mailto:info@raven-custom.com?subject=Raven%20Custom%20Pyrotech">info@<wbr><span>raven-custom.com</span></a>
+    <div class="footer-bottom">
+      <img class="footer-logo" src="/directions/raven.svg" alt="" width="1028" height="934">
+      <div class="footer-cols">
+        <div class="footer-col mono">
+          <span class="white"><span lang="ru">Навигация</span><span lang="en">Navigation</span></span>
+          <a href="https://raven-custom.com/" data-localize><span lang="ru">Все направления</span><span lang="en">All services</span></a>
+          <a href="#contact"><span lang="ru">Контакты</span><span lang="en">Contact</span></a>
+        </div>
+        <div class="footer-col mono"><span class="white"><span lang="ru">Связь</span><span lang="en">Contact</span></span>
+          <a href="https://t.me/raven_help" target="_blank" rel="noopener">Telegram</a>
+          <a href="mailto:info@raven-custom.com">E-mail</a>
+        </div>
+        <div class="footer-col mono"><span class="white">© <span id="year">2026</span></span>
+          <span>Raven Custom Works</span>
+          <span>Raven Custom Pyrotech</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
