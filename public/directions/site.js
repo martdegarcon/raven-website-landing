@@ -96,20 +96,7 @@ function startPage() {
 
   for (const item of document.querySelectorAll('.reveal')) reveal.observe(item);
 
-  const flame = document.querySelector('.pyro-stage video');
-  if (flame && !reducedMotion.matches) {
-    reducedMotion.addEventListener('change', event => {
-      if (event.matches) flame.pause();
-    });
-    const watch = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      watch.disconnect();
-      if (reducedMotion.matches) return;
-      flame.src = '/pyrotech/fire.mp4';
-      flame.play().catch(() => {});
-    }, { threshold: .25 });
-    watch.observe(flame);
-  }
+  dispatchEvent(new Event('raven:ready'));
 }
 
 function startIntro() {
@@ -121,27 +108,21 @@ function startIntro() {
     return;
   }
 
-  const skip = loader.querySelector('.loader-skip');
   const count = document.getElementById('loaderCount');
-  const title = document.querySelector('main h1');
   const raven = loader.classList.contains('k-cv');
-  const flame = loader.querySelector('.loader-pyro-video');
   const first = performance.now();
   let ending = false;
-  let focusTitle = false;
   let stageTimer;
 
   function finish(immediate = false) {
     if (ending) return;
     ending = true;
     clearTimeout(stageTimer);
-    if (flame) flame.pause();
 
     const release = () => {
       loader.classList.add('gone');
       root.classList.remove('loading');
       startPage();
-      if (focusTitle) title.focus({ preventScroll: true });
     };
 
     if (immediate) {
@@ -155,10 +136,6 @@ function startIntro() {
     setTimeout(() => loader.remove(), 1050);
   }
 
-  skip.addEventListener('click', () => {
-    focusTitle = true;
-    finish(true);
-  });
   reducedMotion.addEventListener('change', event => {
     if (event.matches) finish(true);
   }, { once: true });
@@ -184,8 +161,6 @@ function startIntro() {
       stageTimer = setTimeout(finish, ready ? 2930 : 880);
     });
   } else {
-    flame.src = '/pyrotech/fire.mp4';
-    flame.play().catch(() => {});
     stageTimer = setTimeout(finish, 1520);
   }
 }

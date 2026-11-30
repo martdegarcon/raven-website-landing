@@ -252,11 +252,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
 section[id]{scroll-margin-top:6rem}
 .loader .loader-mark{position:relative;z-index:1}
 .loader.k-pyrotech.go.f .loader-word span{animation-delay:.45s}
-.loader-pyro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.43}
+.loader-pyro-ascii{position:absolute;inset:0;width:100%;height:100%;opacity:.58}
 .loader.k-pyrotech .loader-mark{padding:2rem;background:radial-gradient(ellipse,rgba(7,8,11,.93),transparent 72%)}
-.loader.gone .loader-pyro-video{opacity:0;transition:opacity .25s}
-.loader-skip{position:absolute;right:clamp(1rem,4vw,2.75rem);top:1.5rem;z-index:3;background:var(--base-100);cursor:pointer;font-family:inherit}
-.loader.out .loader-skip{display:none}
+.loader.gone .loader-pyro-ascii{opacity:0;transition:opacity .25s}
 .loader.k-cv .loader-word{position:absolute;top:65%;left:50%;transform:translateX(-50%);z-index:1}
 .loader.k-cv .loader-word span{font-size:clamp(5rem,15vw,9rem)}
 .loader.k-cv.go.f.raven-ready .loader-word span{animation:rise .6s 2.15s cubic-bezier(.2,.85,.2,1) forwards}
@@ -321,7 +319,7 @@ section[id]{scroll-margin-top:6rem}
   border-radius:6px;overflow:hidden
 }
 .pyro-stage{position:relative;flex:1;min-height:0}
-.pyro-stage video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:86% center}
+.pyro-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .pyro-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 7rem 1.5rem var(--base-100)}
 .pyro-about .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){
@@ -349,4 +347,3 @@ section[id]{scroll-margin-top:6rem}
 .cv-about .about-head p + p{margin-top:1rem}
 .cv-about .about-head{margin-bottom:0}
 .cv-atlas button.btn{font-family:inherit;cursor:pointer}
-.cv-hero h1:focus,.pyro-hero h1:focus{outline:none}
