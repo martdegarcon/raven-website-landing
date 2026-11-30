@@ -328,10 +328,10 @@ section[id]{scroll-margin-top:6rem}
   .pyro-hero .ai-right{min-height:540px}
   .cv-hero .hero-tags{text-align:left;justify-content:flex-start}
   .cv-details .cards,.pyro-about .cards,.cv-languages .cards{grid-template-columns:minmax(0,1fr)}
+  .cv-details h2,.cv-publication h2,.cv-atlas h2{font-size:min(3rem,8.5vw);overflow-wrap:anywhere}
   .raven-scene{top:43%}
 }
 @media(max-width:600px){
-  .pyro-hero .ai-right{min-height:23rem}
   .pyro-stage::after{box-shadow:inset 0 0 4rem .8rem var(--base-100)}
   .ai-menu-nav a{font-size:clamp(1.6rem,8.5vw,2.5rem)}
   .loader.k-cv .loader-word{top:55%}

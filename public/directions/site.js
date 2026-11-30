@@ -4,11 +4,14 @@ const locationUrl = new URL(location.href);
 const preview = /\.vercel\.app$/.test(location.hostname) ||
   ['localhost', '127.0.0.1'].includes(location.hostname);
 
-for (const link of document.querySelectorAll('.lang-switch')) {
-  const url = new URL(locationUrl);
+const languageLinks = document.querySelectorAll('.lang-switch');
+function updateLanguageLinks() {
+  const url = new URL(location.href);
   url.searchParams.set('lang', language === 'en' ? 'ru' : 'en');
-  link.href = url.href;
+  for (const link of languageLinks) link.href = url.href;
 }
+updateLanguageLinks();
+addEventListener('hashchange', updateLanguageLinks);
 
 for (const link of document.querySelectorAll('[data-localize]')) {
   let url = new URL(link.href);
@@ -95,6 +98,9 @@ function startPage() {
 
   const flame = document.querySelector('.pyro-stage video');
   if (flame && !reducedMotion.matches) {
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) flame.pause();
+    });
     const watch = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       watch.disconnect();
