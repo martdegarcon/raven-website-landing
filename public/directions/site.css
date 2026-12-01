@@ -257,32 +257,10 @@ section[id]{scroll-margin-top:6rem}
 .loader.gone .loader-pyro-ascii{opacity:0;transition:opacity .25s}
 .loader.k-cv .loader-word{position:absolute;top:65%;left:50%;transform:translateX(-50%);z-index:1}
 .loader.k-cv .loader-word span{font-size:clamp(5rem,15vw,9rem)}
-.loader.k-cv.go.f.raven-ready .loader-word span{animation:rise .6s 2.15s cubic-bezier(.2,.85,.2,1) forwards}
-.loader.k-cv.go.f.raven-fallback .loader-word span{animation:rise .55s .15s forwards}
+.loader.k-cv.go.f .loader-word span{animation:rise .55s 1.8s cubic-bezier(.2,.85,.2,1) forwards}
 .loader.k-cv .loader-foot span:first-child{white-space:nowrap}
-.raven-intro{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 55% 48% at 53% 40%,#2b3345 0%,#151925 41%,#07080b 100%)}
-.raven-scene{position:absolute;left:50%;top:44%;width:min(88vw,59rem);aspect-ratio:2;transform:translate(-50%,-50%)}
-.raven-branch{position:absolute;display:block;top:65%;left:6%;width:88%;filter:brightness(.84)}
-.raven-bird{position:absolute;left:39%;bottom:29%;width:29%;transform-origin:center bottom;visibility:hidden}
-.raven-bird img{position:absolute;bottom:0;left:50%;width:100%;transform:translateX(-50%)}
-.raven-bird .flight,.raven-bird .brake{width:155%;opacity:0}
-.raven-ready .raven-bird{visibility:visible;animation:landing 2.25s cubic-bezier(.15,.64,.23,1) both}
-.raven-ready .flight{animation:flight-frame 2.25s steps(1,end) both}
-.raven-ready .brake{animation:brake-frame 2.25s steps(1,end) both}
-.raven-ready .perched{animation:perch-frame 2.25s steps(1,end) both}
+.raven-intro{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 52% 41%,#171b29,#0b0d14 45%,#07080b 78%)}
 .loader.out .raven-intro,.loader.out.k-cv .loader-word{opacity:0;transition:opacity .32s}
-@keyframes landing{
-  0%{transform:translate(230%,-44vh) scale(.36) rotate(-12deg)}
-  23%{transform:translate(130%,-27vh) scale(.62) rotate(-7deg)}
-  45%{transform:translate(65%,-15vh) scale(.84) rotate(-10deg)}
-  66%{transform:translate(25%,-7vh) scale(1.07) rotate(4deg)}
-  83%{transform:translate(3%,-.8vh) scale(1.04) rotate(3deg)}
-  92%{transform:translateY(.28rem) scale(1.02,.97)}
-  100%{transform:none}
-}
-@keyframes flight-frame{0%,25%,45%{opacity:1}14%,35%,55%,100%{opacity:0}}
-@keyframes brake-frame{0%,25%,45%,88%,100%{opacity:0}14%,35%,55%{opacity:1}}
-@keyframes perch-frame{0%{opacity:0}88%,100%{opacity:1}}
 
 .cv-hero{isolation:isolate;overflow:hidden}
 .cv-hero::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:
@@ -328,7 +306,6 @@ section[id]{scroll-margin-top:6rem}
   .cv-hero .hero-tags{text-align:left;justify-content:flex-start}
   .cv-details .cards,.pyro-about .cards,.cv-languages .cards{grid-template-columns:minmax(0,1fr)}
   .cv-details h2,.cv-publication h2,.cv-atlas h2{font-size:min(3rem,8.5vw);overflow-wrap:anywhere}
-  .raven-scene{top:43%}
 }
 @media(max-width:600px){
   .pyro-stage::after{box-shadow:inset 0 0 4rem .8rem var(--base-100)}
