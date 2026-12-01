@@ -63,6 +63,34 @@
       "dest": "/portal/index.html"
     },
     {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "cv\\.raven-custom\\.com"
+        }
+      ],
+      "dest": "/cv/index.html"
+    },
+    {
+      "src": "/cv/?",
+      "dest": "/cv/index.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "pyrotech\\.raven-custom\\.com"
+        }
+      ],
+      "dest": "/pyrotech/index.html"
+    },
+    {
+      "src": "/pyrotech/?",
+      "dest": "/pyrotech/index.html"
+    },
+    {
       "src": "/(.*)",
       "has": [
         {

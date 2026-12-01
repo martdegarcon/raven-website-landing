@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080b">
+  <meta name="description" content="Raven Custom CV. Cybersecurity, engineering, research, and technology projects in Moscow, Russia.">
+  <title>Raven Custom CV</title>
+  <link rel="alternate" hreflang="ru" href="https://cv.raven-custom.com/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://cv.raven-custom.com/?lang=en">
+  <link rel="icon" href="/global/site-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;900&amp;display=swap" rel="stylesheet">
+  <script>
+    const root = document.documentElement;
+    if (new URLSearchParams(location.search).get('lang') === 'ru') root.lang = 'ru';
+    root.classList.add('js');
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('loading');
+  </script>
+  <link rel="stylesheet" href="/directions/site.css">
+  <script src="/directions/site.js" defer></script>
+</head>
+<body>
+<div class="loader k-cv" id="loader">
+  <div class="raven-intro" aria-hidden="true">
+  <div class="raven-scene">
+    <img class="raven-branch" src="/cv/branch.webp" alt="">
+    <div class="raven-bird">
+      <img class="flight" src="/cv/raven-flight.webp" alt="">
+      <img class="brake" src="/cv/raven-brake.webp" alt="">
+      <img class="perched" src="/cv/raven-perched.webp" alt="">
+    </div>
+  </div>
+</div>
+<div class="loader-word" aria-hidden="true"><span>CV</span></div>
+  <div class="loader-foot mono" aria-hidden="true"><span>Raven Custom</span><div class="loader-bar"><span></span></div><span class="loader-count" id="loaderCount">000</span></div>
+  <div class="loader-panel" aria-hidden="true"><img src="/directions/raven.svg" alt="" width="1028" height="934"></div>
+</div>
+<nav class="menu" id="menu">
+  <div class="menu-header">
+    <span class="menu-logo"><img src="/directions/raven.svg" alt="" width="1028" height="934">Raven Custom CV</span>
+    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+      <span class="menu-hamburger-icon"><span class="menu-item"></span><span class="menu-item"></span></span>
+    </button>
+  </div>
+  <div class="menu-overlay" id="main-menu">
+    <nav class="menu-nav" aria-label="Raven Custom Works"><ul><li><a href="https://raven-custom.com/" data-localize><span><span lang="ru">Главная</span><span lang="en">Home</span></span></a></li><li><a href="#about"><span><span lang="ru">Обо мне</span><span lang="en">About</span></span></a></li><li><a href="#atlas"><span><span lang="ru">Atlas</span><span lang="en">Atlas</span></span></a></li></ul></nav>
+    <div class="menu-footer">
+      <div class="menu-col">
+        <a href="https://t.me/raven_help" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>Telegram</a>
+        <a href="mailto:info@raven-custom.com"><span aria-hidden="true">▶</span>E-mail</a>
+        <a class="lang-switch" href="?lang=ru"><span aria-hidden="true">▶</span><span lang="ru">English</span><span lang="en">Русский</span></a>
+      </div>
+      <div class="menu-col">
+        <a href="https://raven-custom-saber.com/" data-localize><span aria-hidden="true">▶</span>Saber</a><a href="https://pyrotech.raven-custom.com/" data-preview-path="/pyrotech/" data-localize><span aria-hidden="true">▶</span>Pyrotech</a><a href="https://aegis.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Aegis</a><a href="https://studio.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Studio</a><a href="https://cosplay.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>Cosplay</a><a href="https://ai.raven-custom.com/" data-localize><span aria-hidden="true">▶</span>AI</a>
+      </div>
+      <div class="menu-time" data-clock>--:--:-- LOCAL</div>
+    </div>
+  </div>
+</nav>
+<main>
+
+  <section class="hero cv-hero" id="top" aria-labelledby="cv-title">
+    <div class="container hero-header">
+      <h1 class="reveal d1" id="cv-title" aria-label="Raven Custom CV">CV</h1>
+      <span class="hero-sub reveal d2"><span lang="ru">Кибербезопасность · Инженерия · Исследования · Технологии</span><span lang="en">Cybersecurity · Engineering · Research · Technology</span></span>
+    </div>
+    <div class="container hero-footer">
+      <div class="hero-copy reveal d2">
+        <p class="md"><span lang="ru">Портфолио основателя Raven Custom Works.</span><span lang="en">Portfolio of the founder of Raven Custom Works.</span></p>
+        <div class="actions"><a href="#about" class="btn btn-primary"><span lang="ru">Обо мне</span><span lang="en">About me</span></a><a href="#research" class="btn btn-secondary"><span lang="ru">Публикации</span><span lang="en">Publications</span></a></div>
+      </div>
+      <div class="hero-tags reveal d3"><p class="mono"><span lang="ru">Москва, Россия</span><span lang="en">Moscow, Russia</span></p><p class="mono">RU / EN</p></div>
+    </div>
+  </section>
+
+  <section class="about cv-about" id="about">
+    <div class="container">
+      <div class="about-head">
+        <h2 class="reveal"><span lang="ru">Обо мне</span><span lang="en">About me</span></h2>
+        <div class="reveal d1"><p><span lang="ru">Я специалист по информационной безопасности с практическим опытом в электронике, программировании, инженерном проектировании и производстве.</span><span lang="en">I am an information security specialist with hands-on experience in electronics, programming, engineering design, and manufacturing.</span></p><p><span lang="ru">Я основал Raven Custom Works — объединение независимых технических и творческих проектов. Мы разрабатываем индивидуальные решения, исследуем современные технологии и работаем с зарубежными партнёрами.</span><span lang="en">I founded Raven Custom Works, a group of independent technical and creative projects that develop custom solutions, explore emerging technologies, and work with international partners.</span></p><p><span lang="ru">Мои профессиональные интересы охватывают программные и аппаратные системы, от исследования их защищённости до разработки собственных устройств.</span><span lang="en">My interests span software and hardware, from assessing their security to designing and building my own devices.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-details" id="expertise">
+    <div class="container">
+      <div class="about-head"><h2 class="reveal"><span lang="ru">Компетенции</span><span lang="en">Expertise</span></h2></div>
+      <div class="cards">
+        <article class="card reveal" id="education"><h3><span lang="ru">Образование</span><span lang="en">Education</span></h3><h3><span lang="ru">РТУ МИРЭА</span><span lang="en">MIREA — Russian Technological University</span></h3><p><span lang="ru">Российский технологический университет. Направление подготовки — информационная безопасность.</span><span lang="en">Field of study — Information Security.</span></p></article><article class="card reveal" id="security"><h3><span lang="ru">Кибербезопасность</span><span lang="en">Cybersecurity</span></h3><p><span lang="ru">Исследую защищённость программных, аппаратных и сетевых систем в рамках авторизованного тестирования.</span><span lang="en">I assess software, hardware, and network security through authorized testing.</span></p><ul><li><span lang="ru">Анализ программных и аппаратных уязвимостей.</span><span lang="en">Software and hardware vulnerability analysis.</span></li><li><span lang="ru">Низкоуровневое и сетевое тестирование.</span><span lang="en">Low-level and network security testing.</span></li><li><span lang="ru">Анализ сетевых протоколов и трафика.</span><span lang="en">Network protocol and traffic analysis.</span></li><li><span lang="ru">Исследование открытых радиоканалов и работа с программно-определяемыми радиосистемами (SDR).</span><span lang="en">Research into open radio channels and work with software-defined radio (SDR).</span></li><li><span lang="ru">Практическая проверка защищённости информационных систем и устройств.</span><span lang="en">Hands-on security assessments of information systems and devices.</span></li></ul><div class="actions"><a href="https://aegis.raven-custom.com/" class="btn btn-secondary" data-localize>Raven Custom Aegis</a></div></article><article class="card reveal" id="electronics"><h3><span lang="ru">Электроника и программирование</span><span lang="en">Electronics &amp; Programming</span></h3><p><span lang="ru">Разрабатываю и отлаживаю электронику для собственных и заказных инженерных проектов.</span><span lang="en">I develop and troubleshoot electronics for personal and custom engineering projects.</span></p><ul><li><span lang="ru">Диагностика, ремонт и отладка электроники.</span><span lang="en">Electronics diagnostics, repair, and debugging.</span></li><li><span lang="ru">Работа с SMD-компонентами и интегральными микросхемами.</span><span lang="en">Work with surface-mount components and integrated circuits.</span></li><li><span lang="ru">Программирование на C++ и настройка микроконтроллеров.</span><span lang="en">C++ programming and microcontroller configuration.</span></li><li><span lang="ru">Прототипирование устройств и интеграция встраиваемых систем.</span><span lang="en">Device prototyping and embedded systems integration.</span></li></ul><div class="actions"><a href="https://raven-custom-saber.com/" class="btn btn-secondary" data-localize>Raven Custom Saber</a><a href="https://studio.raven-custom.com/" class="btn btn-secondary" data-localize>Raven Custom Studio</a></div></article><article class="card reveal" id="engineering"><h3><span lang="ru">Инженерия и производство</span><span lang="en">Engineering &amp; Manufacturing</span></h3><p><span lang="ru">В своей мастерской изготавливаю индивидуальные изделия, декоративную и функциональную фурнитуру. На проектах кастомных световых мечей я получил практический опыт во всём цикле производства.</span><span lang="en">In my workshop I manufacture custom pieces and decorative and functional hardware. Building custom lightsabers gave me hands-on experience across the production process.</span></p><ul><li><span lang="ru">3D-моделирование, CAD-проектирование и разработка прототипов.</span><span lang="en">3D modeling, CAD design, and prototyping.</span></li><li><span lang="ru">Подготовка технических чертежей для токарных работ.</span><span lang="en">Engineering drawings for lathe work.</span></li><li><span lang="ru">Различные методы 3D-печати и механическая и декоративная постобработка.</span><span lang="en">Multiple 3D printing methods, mechanical finishing, and decorative finishing.</span></li><li><span lang="ru">Гальваническое нанесение металлических покрытий.</span><span lang="en">Electroplating.</span></li><li><span lang="ru">Интеграция механики и электроники, индивидуальная сборка изделий.</span><span lang="en">Mechanical and electronic integration and custom assembly.</span></li></ul><div class="actions"><a href="https://raven-custom-saber.com/" class="btn btn-secondary" data-localize>Raven Custom Saber</a><a href="https://studio.raven-custom.com/" class="btn btn-secondary" data-localize>Raven Custom Studio</a></div></article><article class="card reveal" id="pyrotechnics"><h3><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></h3><p><span lang="ru">Занимаюсь сценическими огневыми и пиротехническими эффектами для мероприятий. Имею разрешительные документы на соответствующие работы.</span><span lang="en">I work on stage flame and pyrotechnic effects for events and hold the permits required for this work.</span></p><ul><li><span lang="ru">Организация пиротехнического сопровождения мероприятий.</span><span lang="en">Coordinating pyrotechnic effects for events.</span></li><li><span lang="ru">Планирование сценических постановок и цветовых эффектов пламени.</span><span lang="en">Planning stage productions and colored flame effects.</span></li><li><span lang="ru">Работа с пиротехническими материалами и соблюдение требований безопасности.</span><span lang="en">Working with pyrotechnic materials and following applicable safety requirements.</span></li></ul><div class="actions"><a href="https://pyrotech.raven-custom.com/" class="btn btn-secondary" data-preview-path="/pyrotech/" data-localize>Raven Custom Pyrotech</a></div></article><article class="card reveal" id="cooperation"><h3><span lang="ru">Международное сотрудничество и логистика</span><span lang="en">International Cooperation &amp; Logistics</span></h3><p><span lang="ru">Координирую технические и коммерческие проекты с зарубежными партнёрами.</span><span lang="en">I coordinate technical and commercial projects with international partners.</span></p><ul><li><span lang="ru">Организация международных поставок и оптимизация маршрутов.</span><span lang="en">Coordinating international shipments and improving routes.</span></li><li><span lang="ru">Работа с иностранными производителями и поставщиками.</span><span lang="en">Working with overseas manufacturers and suppliers.</span></li><li><span lang="ru">Подбор решений для трансграничной логистики.</span><span lang="en">Finding solutions for cross-border logistics.</span></li><li><span lang="ru">Координация партнёров и межкультурная коммуникация.</span><span lang="en">Partner coordination and cross-cultural communication.</span></li></ul><p><span lang="ru">География моих международных путешествий и список посещённых стран представлены в проекте Raven Custom Atlas, который я разработал самостоятельно.</span><span lang="en">Raven Custom Atlas is a project I built to map my international travels and the countries I have visited.</span></p><div class="actions"><a href="#atlas" class="btn btn-secondary"><span lang="ru">Raven Custom Atlas — Посещённые страны</span><span lang="en">Raven Custom Atlas — Countries Visited</span></a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact cv-publication" id="research">
+    <div class="container">
+      <div><h2 class="reveal"><span lang="ru">Научные публикации</span><span lang="en">Research &amp; publications</span></h2></div>
+      <div class="reveal d1"><article><p class="mono"><span lang="ru">Journal of Monetary Economics and Management · 2026 · № 9 · С. 146–153 · ВАК К3</span><span lang="en">Journal of Monetary Economics and Management · 2026 · Issue 9 · pp. 146–153 · VAK K3</span></p><h3><span lang="ru">Экономические эффекты внедрения блокчейна в трансграничные платежи в условиях регуляторных ограничений</span><span lang="en">Economic Effects of Blockchain Implementation in Cross-Border Payments Under Regulatory Constraints</span></h3><p><span lang="ru">В соавторстве исследовал, как блокчейн влияет на стоимость, скорость и прозрачность трансграничных платежей в условиях регуляторных ограничений.</span><span lang="en">I co-authored a study on how blockchain affects the cost, speed, and transparency of cross-border payments under regulatory constraints.</span></p><div class="actions"><a href="https://zhpi.ru/ru/nauka/publications/article/6aa92b4af4b844c5681a9372/ekonomicheskie-effekty-vnedreniya-blokcheyna-v-transgranichnye-platezhi-v-usloviyah-regulyatornyh-ogranicheniy/view" class="btn btn-secondary"><span lang="ru">Статья на русском</span><span lang="en">Article in Russian</span></a><a href="https://monografi.ru/en/nauka/publications/article/6aa92b4af4b844c5681a9372/economic-effects-of-blockchain-implementation-in-cross-border-payments-under-regulatory-constraints/view" class="btn btn-secondary"><span lang="ru">Страница журнала на английском</span><span lang="en">Journal article in English</span></a></div></article></div>
+    </div>
+  </section>
+
+  <section class="about cv-languages" id="spoken-languages">
+    <div class="container">
+      <div class="about-head"><h2 class="reveal"><span lang="ru">Языки</span><span lang="en">Languages</span></h2></div>
+      <div class="cards"><article class="card reveal"><h3><span lang="ru">Русский</span><span lang="en">Russian</span></h3><p><span lang="ru">Родной</span><span lang="en">Native</span></p></article><article class="card reveal"><h3><span lang="ru">Английский</span><span lang="en">English</span></h3><p><span lang="ru">A2 · Базовый разговорный</span><span lang="en">A2 · Elementary</span></p></article><article class="card reveal"><h3><span lang="ru">Немецкий</span><span lang="en">German</span></h3><p><span lang="ru">Начальные знания</span><span lang="en">Basic knowledge</span></p></article></div><p class="language-note"><span lang="ru">Использую английский в поездках, в общении с зарубежными партнёрами и в международных игровых сообществах, где координирую командную работу и обмениваюсь технической информацией.</span><span lang="en">I use English while traveling, working with international partners, and coordinating teams and sharing technical information in international gaming communities.</span></p>
+    </div>
+  </section>
+
+  <section class="cv-atlas" id="atlas">
+    <div class="container cv-atlas-grid">
+      <div class="cv-atlas-copy">
+        <h2 class="reveal">Atlas</h2>
+        <p class="md reveal d1"><span lang="ru">Raven Custom Atlas — моя интерактивная карта путешествий и посещённых стран.</span><span lang="en">Raven Custom Atlas is my interactive map of travels and countries visited.</span></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-atlas-open hidden><span lang="ru">Открыть карту здесь</span><span lang="en">Open map here</span></button>
+          <a href="https://raven-custom-atlas.com/" class="btn btn-secondary" data-localize><span lang="ru">Открыть Atlas на отдельной странице</span><span lang="en">Open Atlas on its own page</span></a>
+        </div>
+      </div>
+      <img class="atlas-preview" src="/portal/previews/atlas-en.webp" data-ru-src="/portal/previews/atlas-ru.webp" alt="" width="960" height="600" loading="lazy">
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <p class="mono label"><span lang="ru">Общий e-mail</span><span lang="en">General e-mail</span></p>
+    <a class="footer-email" href="mailto:info@raven-custom.com?subject=Raven%20Custom%20CV">info@<wbr><span>raven-custom.com</span></a>
+    <div class="footer-bottom">
+      <img class="footer-logo" src="/directions/raven.svg" alt="" width="1028" height="934">
+      <div class="footer-cols">
+        <div class="footer-col mono">
+          <span class="white"><span lang="ru">Навигация</span><span lang="en">Navigation</span></span>
+          <a href="https://raven-custom.com/" data-localize><span lang="ru">Все направления</span><span lang="en">All services</span></a>
+          <a href="#atlas">Atlas</a>
+        </div>
+        <div class="footer-col mono"><span class="white"><span lang="ru">Связь</span><span lang="en">Contact</span></span>
+          <a href="https://t.me/raven_help" target="_blank" rel="noopener">Telegram</a>
+          <a href="mailto:info@raven-custom.com">E-mail</a>
+        </div>
+        <div class="footer-col mono"><span class="white">© <span id="year">2026</span></span>
+          <span>Raven Custom Works</span>
+          <span>Raven Custom CV</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
