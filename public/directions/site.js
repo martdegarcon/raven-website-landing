@@ -15,7 +15,9 @@ addEventListener('hashchange', updateLanguageLinks);
 
 for (const link of document.querySelectorAll('[data-localize]')) {
   let url = new URL(link.href);
-  if (preview && url.origin === 'https://raven-custom.com' && url.pathname === '/') {
+  if (preview && link.dataset.previewPath) {
+    url = new URL(link.dataset.previewPath, locationUrl);
+  } else if (preview && url.origin === 'https://raven-custom.com' && url.pathname === '/') {
     url = new URL('/portal/', locationUrl);
   }
   url.searchParams.set('lang', language);

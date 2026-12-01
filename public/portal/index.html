@@ -307,8 +307,8 @@ html[lang=en] .ai-main .lead .nw{white-space:normal}
       </div>
       <div class="menu-col">
         <a href="https://raven-custom-saber.com/"><span>▶</span>Saber</a>
-        <a href="/cv/" data-localize><span>▶</span>CV</a>
-        <a href="/pyrotech/" data-localize><span>▶</span>Pyrotech</a>
+        <a href="https://cv.raven-custom.com/" data-preview-path="/cv/" data-localize><span>▶</span>CV</a>
+        <a href="https://pyrotech.raven-custom.com/" data-preview-path="/pyrotech/" data-localize><span>▶</span>Pyrotech</a>
         <a href="https://aegis.raven-custom.com/"><span>▶</span>Aegis</a>
         <a href="https://studio.raven-custom.com/"><span>▶</span>Studio</a>
         <a href="https://cosplay.raven-custom.com/"><span>▶</span>Cosplay</a>
@@ -352,11 +352,11 @@ html[lang=en] .ai-main .lead .nw{white-space:normal}
           <div class="dir-vis"><img src="/portal/previews/saber-en.webp?v=2" data-ru="/portal/previews/saber-ru.webp?v=2" alt="Saber" loading="lazy" width="960" height="600"></div>
           <div class="dir-text"><h3>Saber</h3><p>Кастомные световые мечи ручной сборки: Neopixel-клинок, свой звук и&nbsp;дизайн под владельца.</p></div>
         </a>
-        <a class="dir reveal d1" href="/pyrotech/" data-localize>
+        <a class="dir reveal d1" href="https://pyrotech.raven-custom.com/" data-preview-path="/pyrotech/" data-localize>
           <div class="dir-vis"><img src="/portal/previews/pyrotech.webp?v=2" alt="" loading="lazy" width="960" height="600"></div>
           <div class="dir-text"><h3>Pyrotech</h3><p>Огневые и пиротехнические эффекты для сцены, событий и съёмок.</p></div>
         </a>
-        <a class="dir reveal" href="/cv/" data-localize>
+        <a class="dir reveal" href="https://cv.raven-custom.com/" data-preview-path="/cv/" data-localize>
           <div class="dir-vis"><img src="/portal/previews/cv.webp" alt="" loading="lazy" width="960" height="600"></div>
           <div class="dir-text"><h3>CV</h3><p>Резюме: опыт, научные публикации и карта путешествий Atlas.</p></div>
         </a>
@@ -441,7 +441,7 @@ html[lang=en] .ai-main .lead .nw{white-space:normal}
   }
   if(L==='ru')document.querySelectorAll('img[data-ru]').forEach(function(im){im.src=im.getAttribute('data-ru')});
   // язык передаётся дальше: портал и другие направления
-  document.querySelectorAll('a[href^="http"], a[data-localize]').forEach(function(el){try{var u=new URL(el.href);if(el.hasAttribute('data-localize')||/(^|\.)raven-custom\.com$|^raven-custom-[a-z]+\.com$/.test(u.hostname)){u.searchParams.set('lang',L);el.href=u.toString()}}catch(e){}});
+  document.querySelectorAll('a[href^="http"], a[data-localize]').forEach(function(el){try{var u=new URL(el.href),path=el.dataset.previewPath;if(path&&(/\.vercel\.app$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname)))u=new URL(path,location.href);if(el.hasAttribute('data-localize')||/(^|\.)raven-custom\.com$|^raven-custom-[a-z]+\.com$/.test(u.hostname)){u.searchParams.set('lang',L);el.href=u.toString()}}catch(e){}});
   // переключатель языка
   document.querySelectorAll('.lang-switch').forEach(function(el){var u=new URL(location.href);u.searchParams.set('lang',L==='en'?'ru':'en');el.href=u.pathname+u.search+u.hash;el.lastChild.nodeValue=L==='en'?'Русский':'English'});
 })();
