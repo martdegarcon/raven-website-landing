@@ -144,27 +144,14 @@ function startIntro() {
 
   function updateCount(now) {
     if (ending) return;
-    const progress = Math.min(1, Math.max(0, (now - first) / (raven ? 2850 : 1480)));
+    const progress = Math.min(1, Math.max(0, (now - first) / (raven ? 2410 : 1480)));
     count.textContent = String(Math.round(progress * 100)).padStart(3, '0');
     if (progress < 1) requestAnimationFrame(updateCount);
   }
   loader.classList.add('go', 'f');
   requestAnimationFrame(updateCount);
 
-  if (raven) {
-    const images = [...loader.querySelectorAll('.raven-scene img')];
-    const artwork = Promise.all(images.map(image => image.decode())).then(() => true, () => false);
-    let timeout;
-    const fallback = new Promise(resolve => { timeout = setTimeout(() => resolve(false), 1100); });
-    Promise.race([artwork, fallback]).then(ready => {
-      clearTimeout(timeout);
-      if (ending) return;
-      loader.classList.add(ready ? 'raven-ready' : 'raven-fallback');
-      stageTimer = setTimeout(finish, ready ? 2930 : 880);
-    });
-  } else {
-    stageTimer = setTimeout(finish, 1520);
-  }
+  stageTimer = setTimeout(finish, raven ? 2470 : 1520);
 }
 startIntro();
 
