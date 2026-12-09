@@ -261,7 +261,7 @@ section[id]{scroll-margin-top:6rem}
 .loader.k-cv .loader-word{position:absolute;top:73%;left:50%;transform:translateX(-50%)}
 .loader.k-cv .loader-word span{font-size:clamp(2.75rem,8vw,6rem);letter-spacing:-.045em}
 .loader.k-cv.go.f .loader-word span{animation:none}
-.loader.k-cv.go.f.raven-flight .loader-word span{animation:rise .48s 3.65s cubic-bezier(.2,.85,.2,1) forwards}
+.loader.k-cv.go.f.raven-flight .loader-word span{animation:rise .48s 4.55s cubic-bezier(.2,.85,.2,1) forwards}
 .loader.k-cv.go.f.raven-fallback .loader-word span{animation:rise .36s ease-out forwards}
 .loader.out .raven-intro{opacity:0;transition:opacity .32s}
 

@@ -157,7 +157,7 @@ function startIntro() {
       if (ending) return;
       clearTimeout(stageTimer);
       loader.classList.add('raven-flight');
-      stageTimer = setTimeout(finish, 4550);
+      stageTimer = setTimeout(finish, 5430);
     }, { once: true });
     stageTimer = setTimeout(() => {
       loader.classList.add('raven-fallback');

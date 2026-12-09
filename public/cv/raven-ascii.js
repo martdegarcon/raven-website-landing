@@ -7,13 +7,13 @@
 
   const columns = 144;
   const rows = 81;
-  const frames = 120;
-  const duration = 3930;
+  const frames = 160;
+  const duration = 4850;
   const glyphs = '.:+*=#%@';
   const colors = ['#44444a', '#6c6c73', '#9c9ca5', '#c0c0c9', '#dcdce4', '#f1f1f5'];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sheet = new Image();
-  sheet.src = '/cv/raven-flight.png';
+  sheet.src = '/cv/raven-landing.png';
 
   sheet.decode().then(() => {
     if (!canvas.isConnected || motion.matches || !document.documentElement.classList.contains('loading')) return;
