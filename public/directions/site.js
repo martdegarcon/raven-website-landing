@@ -143,15 +143,29 @@ function startIntro() {
   }, { once: true });
 
   function updateCount(now) {
-    if (ending) return;
-    const progress = Math.min(1, Math.max(0, (now - first) / (raven ? 2410 : 1480)));
+    if (ending || !count) return;
+    const progress = Math.min(1, Math.max(0, (now - first) / 1480));
     count.textContent = String(Math.round(progress * 100)).padStart(3, '0');
     if (progress < 1) requestAnimationFrame(updateCount);
   }
   loader.classList.add('go', 'f');
   requestAnimationFrame(updateCount);
 
-  stageTimer = setTimeout(finish, raven ? 2470 : 1520);
+  if (raven) {
+    const artwork = loader.querySelector('[data-raven]');
+    artwork?.addEventListener('raven:flight', () => {
+      if (ending) return;
+      clearTimeout(stageTimer);
+      loader.classList.add('raven-flight');
+      stageTimer = setTimeout(finish, 4550);
+    }, { once: true });
+    stageTimer = setTimeout(() => {
+      loader.classList.add('raven-fallback');
+      stageTimer = setTimeout(finish, 650);
+    }, 1100);
+  } else {
+    stageTimer = setTimeout(finish, 1520);
+  }
 }
 startIntro();
 

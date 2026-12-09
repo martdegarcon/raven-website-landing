@@ -18,7 +18,7 @@
     root.classList.add('js');
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('loading');
   </script>
-  <link rel="stylesheet" href="/directions/site.css">
+  <link rel="stylesheet" href="/directions/site.css?v=3">
   <script src="/pyrotech/flame.js" defer></script>
   <script src="/directions/site.js" defer></script>
 </head>
@@ -84,7 +84,7 @@
           <span lang="ru">Огневые эффекты<br><em>для сцены и съёмок</em></span><span lang="en">Flame effects<br><em>for stage and film</em></span>
         </h1>
         <p class="md lead reveal d2"><span lang="ru">Разрабатываем пиротехнические эффекты под сценарий, площадку и задачу команды. Для концертов, выступлений и съёмок.</span><span lang="en">We design pyrotechnic effects around your cues, venue, and production needs. For concerts, live shows, and film.</span></p>
-        <div class="actions reveal d3"><a href="#contact" class="btn btn-primary"><span lang="ru">Обсудить проект</span><span lang="en">Discuss a project</span></a></div>
+        <div class="actions reveal d3"><a href="#contact" class="btn btn-primary"><span lang="ru">Обсудить проект</span><span lang="en">Discuss a project</span></a><a href="#showcase" class="btn btn-secondary"><span lang="ru">Смотреть работы</span><span lang="en">View work</span></a></div>
       </div>
       <div class="ai-bottom reveal d3" aria-hidden="true">
         <p class="mono"><span lang="ru">Что делаем</span><span lang="en">What we do</span></p>
@@ -108,6 +108,38 @@
     </div>
   </section>
   <div class="strip" aria-hidden="true"><div class="strip-track"><span class="skill"><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span class="skill"><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span class="skill"><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span class="skill"><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span><span class="skill"><span lang="ru">Пиротехника</span><span lang="en">Pyrotechnics</span></span><span class="skill"><span lang="ru">Цветное пламя</span><span lang="en">Colored flame</span></span><span class="skill"><span lang="ru">Съёмки</span><span lang="en">Film</span></span><span class="skill"><span lang="ru">Сценические эффекты</span><span lang="en">Stage effects</span></span></div></div>
+
+  <section class="pyro-showcase" id="showcase" aria-labelledby="showcase-title">
+    <div class="container">
+      <div class="about-head">
+        <h2 class="reveal" id="showcase-title"><span lang="ru">Наши работы</span><span lang="en">Selected work</span></h2>
+      </div>
+      <div class="pyro-media">
+        <figure class="pyro-work reveal">
+          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/warm-arc.webp" aria-labelledby="warm-arc-caption">
+            <source src="/pyrotech/media/warm-arc.mp4" type="video/mp4">
+          </video>
+          <figcaption id="warm-arc-caption"><span lang="ru">Золотая дуга</span><span lang="en">Golden arc</span></figcaption>
+        </figure>
+        <figure class="pyro-work reveal">
+          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/blue-arc.webp" aria-labelledby="blue-arc-caption">
+            <source src="/pyrotech/media/blue-arc.mp4" type="video/mp4">
+          </video>
+          <figcaption id="blue-arc-caption"><span lang="ru">Синяя дуга</span><span lang="en">Blue arc</span></figcaption>
+        </figure>
+        <figure class="pyro-work reveal">
+          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/green-flame.webp" aria-labelledby="green-flame-caption">
+            <source src="/pyrotech/media/green-flame.mp4" type="video/mp4">
+          </video>
+          <figcaption id="green-flame-caption"><span lang="ru">Зелёное пламя</span><span lang="en">Green flame</span></figcaption>
+        </figure>
+        <figure class="pyro-work reveal">
+          <img src="/pyrotech/media/blue-portrait.webp" width="1034" height="900" loading="lazy" alt="">
+          <figcaption><span lang="ru">Бирюзовое пламя</span><span lang="en">Turquoise flame</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <section class="contact" id="contact">
     <div class="container">
