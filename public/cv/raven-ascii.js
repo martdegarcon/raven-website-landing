@@ -99,17 +99,33 @@
 
     function drawPerch(context, left, top, cell, line, t, opacity = 1) {
       plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83 * opacity, cell*1.55);
-      const breath = Math.sin(t*1.9);
-      const gaze = Math.max(0, Math.sin(t*.81-.85)) ** 4;
-      const nod = Math.max(0, Math.sin(t*.53-1.8)) ** 8;
-      plot(context, perched, (x,y) => {
-        const head = Math.max(0, 1-y/25) ** 1.45;
-        const torso = Math.max(0, 1-y/51);
+      // Hold between glances. The head turns around the neck while feet and
+      // tail stay planted, and the eye closes briefly at the end of a glance.
+      const phase = t % 9.7;
+      const down = ease((phase - 1.45) / .38) - ease((phase - 2.25) / .58);
+      const up = ease((phase - 5.8) / .64) - ease((phase - 7.12) / .75);
+      const blink = Math.abs(phase - 2.76) < .075 || Math.abs(phase - 8.22) < .065;
+      const pitch = -.15 * down + .108 * up;
+      const shift = 1.05 * down - .9 * up;
+      const feather = .34 * (ease((phase - 4.2) / .7) - ease((phase - 4.98) / .8));
+
+      function pose(x, y) {
+        const neck = 1 - ease((y - 7) / 18);
+        const angle = pitch * neck;
+        const dx = x - 21;
+        const dy = y - 15;
+        const shoulder = Math.max(0,1 - Math.hypot((x-33)/20,(y-26)/15));
         return [
-          left+(11+x+head*(gaze*3.5-nod*1.35)+torso*breath*.2)*cell,
-          top+(4+y+head*(nod*3.3-gaze*1.2)+torso*breath*.46)*line,
+          left+(32+dx*Math.cos(angle)-dy*Math.sin(angle)+shift*neck)*cell,
+          top+(19+dx*Math.sin(angle)+dy*Math.cos(angle)-feather*shoulder)*line,
         ];
-      },opacity,cell*1.55);
+      }
+      plot(context, perched, pose, opacity, cell*1.55);
+      const [eyeX,eyeY] = pose(13.1,3.1);
+      context.globalAlpha = opacity * (blink ? .55 : .78);
+      context.fillStyle = blink ? palette[0] : '#a3a9b5';
+      context.fillText(blink ? '–' : '·',eyeX,eyeY);
+      context.globalAlpha = 1;
     }
 
     function update(now) {
