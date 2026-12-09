@@ -340,3 +340,20 @@ section[id]{scroll-margin-top:6rem}
 @media(max-width:700px){
   .pyro-media{grid-template-columns:minmax(0,1fr)}
 }
+
+
+.cv-cinematic{display:none}
+.cv-intro{overflow:hidden}
+.cv-intro .cv-cinematic{position:fixed;inset:0;z-index:1000;display:block;background:#07080b}
+.cv-cinematic canvas{display:block;width:100%;height:100%}
+.cv-intro #menu,.cv-intro main,.cv-intro footer{visibility:hidden}
+.cv-intro .cv-raven{visibility:hidden}
+.cv-intro.cv-releasing #menu,.cv-intro.cv-releasing main,.cv-intro.cv-releasing footer{visibility:visible}
+.cv-intro.cv-releasing .cv-cinematic{background:transparent;pointer-events:none}
+.cv-releasing #menu,.cv-releasing .cv-menu-title,.cv-releasing .cv-hero .hero-footer,.cv-releasing .cv-hero::before{animation:cv-interface-in .65s cubic-bezier(.22,.7,.29,1) both}
+@keyframes cv-interface-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .cv-intro{overflow:visible}
+  .cv-intro .cv-cinematic{display:none}
+  .cv-intro #menu,.cv-intro main,.cv-intro footer,.cv-intro .cv-raven{visibility:visible}
+}

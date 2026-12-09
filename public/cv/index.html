@@ -16,12 +16,18 @@
     const root = document.documentElement;
     if (new URLSearchParams(location.search).get('lang') === 'ru') root.lang = 'ru';
     root.classList.add('js');
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('cv-intro');
+      // Recover if the animation script or artwork cannot load.
+      window.cvIntroFallback = setTimeout(() => root.classList.remove('cv-intro'), 5200);
+    }
   </script>
-  <link rel="stylesheet" href="/directions/site.css?v=6">
+  <link rel="stylesheet" href="/directions/site.css?v=7">
   <script src="/directions/site.js?v=5" defer></script>
-  <script src="/cv/raven-ascii.js?v=6" defer></script>
+  <script src="/cv/raven-ascii.js?v=7" defer></script>
 </head>
 <body>
+<div class="cv-cinematic" aria-hidden="true"><canvas></canvas></div>
 <nav class="menu" id="menu">
   <div class="menu-header">
     <span class="menu-logo"><img src="/directions/raven.svg" alt="" width="1028" height="934">Raven Custom CV</span>
