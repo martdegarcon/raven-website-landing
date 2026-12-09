@@ -13,7 +13,7 @@
   const colors = ['#44444a', '#6c6c73', '#9c9ca5', '#c0c0c9', '#dcdce4', '#f1f1f5'];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sheet = new Image();
-  sheet.src = '/cv/raven-motion.png';
+  sheet.src = '/cv/raven-flight.png';
 
   sheet.decode().then(() => {
     if (!canvas.isConnected || motion.matches || !document.documentElement.classList.contains('loading')) return;

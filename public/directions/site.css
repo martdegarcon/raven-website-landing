@@ -256,7 +256,7 @@ section[id]{scroll-margin-top:6rem}
 .loader.k-pyrotech .loader-mark{padding:2rem;background:radial-gradient(ellipse,rgba(7,8,11,.93),transparent 72%)}
 .loader.gone .loader-pyro-ascii{opacity:0;transition:opacity .25s}
 .loader.k-cv{background:#050506}
-.raven-intro{position:relative;width:min(100%,1280px,calc(100svh * 1.95));aspect-ratio:16/9}
+.raven-intro{position:relative;width:min(100%,1480px,calc(100svh * 16 / 9));aspect-ratio:16/9}
 .raven-intro canvas{display:block;width:100%;height:100%}
 .loader.k-cv .loader-word{position:absolute;top:73%;left:50%;transform:translateX(-50%)}
 .loader.k-cv .loader-word span{font-size:clamp(2.75rem,8vw,6rem);letter-spacing:-.045em}
