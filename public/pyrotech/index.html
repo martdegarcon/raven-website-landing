@@ -116,19 +116,19 @@
       </div>
       <div class="pyro-media">
         <figure class="pyro-work reveal">
-          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/warm-arc.webp" aria-labelledby="warm-arc-caption">
+          <video width="960" height="540" muted playsinline preload="none" poster="/pyrotech/media/warm-arc.webp" aria-labelledby="warm-arc-caption">
             <source src="/pyrotech/media/warm-arc.mp4" type="video/mp4">
           </video>
           <figcaption id="warm-arc-caption"><span lang="ru">Золотая дуга</span><span lang="en">Golden arc</span></figcaption>
         </figure>
         <figure class="pyro-work reveal">
-          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/blue-arc.webp" aria-labelledby="blue-arc-caption">
+          <video width="960" height="540" muted playsinline preload="none" poster="/pyrotech/media/blue-arc.webp" aria-labelledby="blue-arc-caption">
             <source src="/pyrotech/media/blue-arc.mp4" type="video/mp4">
           </video>
           <figcaption id="blue-arc-caption"><span lang="ru">Синяя дуга</span><span lang="en">Blue arc</span></figcaption>
         </figure>
         <figure class="pyro-work reveal">
-          <video width="960" height="540" controls muted playsinline preload="none" poster="/pyrotech/media/green-flame.webp" aria-labelledby="green-flame-caption">
+          <video width="960" height="540" muted playsinline preload="none" poster="/pyrotech/media/green-flame.webp" aria-labelledby="green-flame-caption">
             <source src="/pyrotech/media/green-flame.mp4" type="video/mp4">
           </video>
           <figcaption id="green-flame-caption"><span lang="ru">Зелёное пламя</span><span lang="en">Green flame</span></figcaption>
@@ -179,5 +179,29 @@
     </div>
   </div>
 </footer>
+<script>
+  addEventListener('raven:ready', () => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const videos = document.querySelectorAll('#showcase video');
+    const visibility = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || motion.matches) continue;
+        visibility.unobserve(target);
+        target.play().catch(() => {});
+      }
+    }, { threshold: .45 });
+
+    function syncMotion() {
+      visibility.disconnect();
+      for (const video of videos) {
+        if (motion.matches) video.pause();
+        else if (!video.ended) visibility.observe(video);
+      }
+    }
+
+    motion.addEventListener('change', syncMotion);
+    syncMotion();
+  }, { once: true });
+</script>
 </body>
 </html>
