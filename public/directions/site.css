@@ -255,21 +255,21 @@ section[id]{scroll-margin-top:6rem}
 .loader-pyro-ascii{position:absolute;inset:0;width:100%;height:100%;opacity:.58}
 .loader.k-pyrotech .loader-mark{padding:2rem;background:radial-gradient(ellipse,rgba(7,8,11,.93),transparent 72%)}
 .loader.gone .loader-pyro-ascii{opacity:0;transition:opacity .25s}
-.loader.k-cv{background:#050506}
-.raven-intro{position:relative;width:min(100%,1480px,calc(100svh * 16 / 9));aspect-ratio:16/9}
-.raven-intro canvas{display:block;width:100%;height:100%}
-.loader.k-cv .loader-word{position:absolute;top:73%;left:50%;transform:translateX(-50%)}
-.loader.k-cv .loader-word span{font-size:clamp(2.75rem,8vw,6rem);letter-spacing:-.045em}
-.loader.k-cv.go.f .loader-word span{animation:none}
-.loader.k-cv.go.f.raven-flight .loader-word span{animation:rise .48s 4.55s cubic-bezier(.2,.85,.2,1) forwards}
-.loader.k-cv.go.f.raven-fallback .loader-word span{animation:rise .36s ease-out forwards}
-.loader.out .raven-intro{opacity:0;transition:opacity .32s}
-
 .cv-hero{isolation:isolate;overflow:hidden}
 .cv-hero::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:
   radial-gradient(ellipse at 52% 50%,transparent 25%,var(--base-100) 85%),
   radial-gradient(circle at 50% 55%,rgba(255,0,0,.15),transparent 55%),
   radial-gradient(rgba(255,0,0,.21) 1px,transparent 1px) 0 0/22px 22px}
+/* The character shares the first screen with the CV navigation. */
+.cv-menu-scene{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);align-items:center;gap:1.5rem;text-align:left;padding-top:max(7.25rem,14svh)}
+.cv-menu-scene h1{font-size:clamp(5rem,19vw,18rem)}
+.cv-raven{display:block;width:100%;max-width:39rem;aspect-ratio:92/70;justify-self:center}
+@media(max-width:700px){
+  .cv-menu-scene{grid-template-columns:1fr;gap:1.25rem;text-align:center;padding-top:7rem}
+  .cv-menu-scene h1{font-size:clamp(4.25rem,25vw,8rem)}
+  .cv-raven{width:min(100%,24rem);grid-row:1}
+  .cv-hero .hero-footer{padding-top:1.25rem}
+}
 .cv-hero .hero-sub{font-size:clamp(1rem,2.1vw,2.25rem);line-height:1.15}
 .cv-hero .hero-copy .md{color:var(--base-secondary-dark)}
 .cv-hero .hero-tags{text-align:right}

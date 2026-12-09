@@ -104,14 +104,13 @@ function startPage() {
 function startIntro() {
   const loader = document.getElementById('loader');
   const root = document.documentElement;
-  if (!root.classList.contains('loading')) {
-    loader.remove();
+  if (!loader || !root.classList.contains('loading')) {
+    loader?.remove();
     startPage();
     return;
   }
 
   const count = document.getElementById('loaderCount');
-  const raven = loader.classList.contains('k-cv');
   const first = performance.now();
   let ending = false;
   let stageTimer;
@@ -151,21 +150,7 @@ function startIntro() {
   loader.classList.add('go', 'f');
   requestAnimationFrame(updateCount);
 
-  if (raven) {
-    const artwork = loader.querySelector('[data-raven]');
-    artwork?.addEventListener('raven:flight', () => {
-      if (ending) return;
-      clearTimeout(stageTimer);
-      loader.classList.add('raven-flight');
-      stageTimer = setTimeout(finish, 5430);
-    }, { once: true });
-    stageTimer = setTimeout(() => {
-      loader.classList.add('raven-fallback');
-      stageTimer = setTimeout(finish, 650);
-    }, 1100);
-  } else {
-    stageTimer = setTimeout(finish, 1520);
-  }
+  stageTimer = setTimeout(finish, 1520);
 }
 startIntro();
 

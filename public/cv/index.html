@@ -16,20 +16,12 @@
     const root = document.documentElement;
     if (new URLSearchParams(location.search).get('lang') === 'ru') root.lang = 'ru';
     root.classList.add('js');
-    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('loading');
   </script>
-  <link rel="stylesheet" href="/directions/site.css?v=5">
-  <script src="/directions/site.js?v=4" defer></script>
-  <script src="/cv/raven-ascii.js?v=4" defer></script>
+  <link rel="stylesheet" href="/directions/site.css?v=6">
+  <script src="/directions/site.js?v=5" defer></script>
+  <script src="/cv/raven-ascii.js?v=5" defer></script>
 </head>
 <body>
-<div class="loader k-cv" id="loader">
-  <div class="raven-intro" aria-hidden="true">
-    <canvas data-raven></canvas>
-    <div class="loader-word"><span>CV</span></div>
-  </div>
-  <div class="loader-panel" aria-hidden="true"><img src="/directions/raven.svg" alt="" width="1028" height="934"></div>
-</div>
 <nav class="menu" id="menu">
   <div class="menu-header">
     <span class="menu-logo"><img src="/directions/raven.svg" alt="" width="1028" height="934">Raven Custom CV</span>
@@ -55,9 +47,12 @@
 <main>
 
   <section class="hero cv-hero" id="top" aria-labelledby="cv-title">
-    <div class="container hero-header">
+    <div class="container hero-header cv-menu-scene">
+      <div class="cv-menu-title">
       <h1 class="reveal d1" id="cv-title" aria-label="Raven Custom CV">CV</h1>
       <span class="hero-sub reveal d2"><span lang="ru">Кибербезопасность · Инженерия · Исследования · Технологии</span><span lang="en">Cybersecurity · Engineering · Research · Technology</span></span>
+      </div>
+      <canvas class="cv-raven" data-raven-idle aria-hidden="true"></canvas>
     </div>
     <div class="container hero-footer">
       <div class="hero-copy reveal d2">
