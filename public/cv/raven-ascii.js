@@ -89,11 +89,12 @@
     load('/cv/raven-idle.png'),
     load('/cv/raven-branch.png'),
     fullFlight ? load('/cv/raven-reference-motion.png').catch(() => null) : null,
-    fullFlight ? load('/cv/raven-landing-wing.png').catch(() => null) : null,
+    fullFlight ? load('/cv/raven-wing-pair.png').catch(() => null) : null,
   ]).then(([bird, branch, rig, wing]) => {
     const perched = sample(bird, 0, 67, 58, .23);
     const perch = sample(branch, 0, 88, 14, .13);
-    const wingPoints = wing && sample(wing, 0, 67, 67, .23);
+    const nearWing = wing && sample(wing, 0, 88, 71, .22);
+    const farWing = wing && sample(wing, 88, 88, 71, .17);
     const frames = rig?.getImageData(0, 0, rig.canvas.width, rig.canvas.height);
     let cinematic = Boolean(frames && root.classList.contains('cv-intro') && !motion.matches);
     let onScreen = true;
@@ -181,23 +182,32 @@
         ];
       }
 
-      function wings(far) {
-        if (!wingPoints || fold >= 1) return;
-        const beat = Math.sin((approach-.10)*Math.PI*2.7) * (1-flare);
-        const sweep = mix(1.42,.47,flare) + .28*beat + 1.42*fold;
-        const span = (far ? .58 : .88) * (1-.60*fold);
-        const lift = (far ? .56 : .69) + .20*beat;
-        const wc = Math.cos(sweep), ws = Math.sin(sweep);
-        plot(context, wingPoints, (x,y) => {
-          const dx = (x-29)*span;
-          const dy = (y-42)*span*lift;
-          return place(3 + dx*wc - dy*ws,-9 + dx*ws + dy*wc);
-        },(far ? .49 : .86) * (1-ease((fold-.48)/.52)),cell*scale*1.55);
+      const open = ease((approach - .32) / .55);
+      const settle = 1 - ease((fold - .40) / .60);
+
+      // Each wing has its own profile and pivots at the shoulder. Move the
+      // distant wing behind the torso, then fold the near one over its flank.
+      const farSweep = mix(.24,-.15,open) - .24*fold;
+      const farCos = Math.cos(farSweep), farSin = Math.sin(farSweep);
+      if (farWing && settle > 0) {
+        plot(context, farWing, (x,y) => {
+          const dx = (x-34) * mix(.58,.74,open) * (1-.76*fold);
+          const dy = (y-26) * mix(.58,1.06,open) * (1-.55*fold);
+          return place(-4 + dx*farCos - dy*farSin,-10 + dx*farSin + dy*farCos);
+        },.68*settle,cell*scale*1.55);
       }
 
-      wings(true);
       plot(context, perched, birdPose, 1, cell*scale*1.55);
-      wings(false);
+      const nearSweep = mix(.48,-.08,open) + .82*fold;
+      const nearCos = Math.cos(nearSweep), nearSin = Math.sin(nearSweep);
+      if (nearWing && settle > 0) {
+        plot(context, nearWing, (x,y) => {
+          const dx = (x-35) * mix(.63,.89,open) * (1-.37*fold);
+          const dy = (y-31) * mix(.64,.84,open) * (1-.61*fold);
+          return place(-1 + dx*nearCos - dy*nearSin,-9 + dx*nearSin + dy*nearCos);
+        },.89*settle,cell*scale*1.55);
+      }
+
       const [eyeX, eyeY] = birdPose(13.1,3.1);
       context.globalAlpha = .78;
       context.fillStyle = '#a3a9b5';
