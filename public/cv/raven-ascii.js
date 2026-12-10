@@ -8,9 +8,7 @@
   const grid = { width: 92, height: 70 };
   const reference = { width: 176, height: 99, columns: 10, frames: 158, fps: 30 };
   const flightEnd = reference.frames * 1000 / reference.fps;
-  const returnStart = flightEnd - 67;
-  const touchdown = returnStart + 1470;
-  const landingEnd = touchdown + 960;
+  const revealStart = flightEnd + 220;
   const revealTime = 700;
   const foldedWingOpacity = .39;
   const fullFlight = root.classList.contains('cv-intro');
@@ -94,8 +92,17 @@
   ]).then(([bird, branch, rig, wing]) => {
     const perched = sample(bird, 0, 67, 58, .23);
     const perch = sample(branch, 0, 88, 14, .13);
-    const nearWing = wing && sample(wing, 0, 88, 71, .22);
-    const farWing = wing && sample(wing, 88, 88, 71, .17);
+    const foldedWing = wing ? sample(wing, 0, 88, 71, .22).map(point => {
+      const wingX = point.x-35, wingY = point.y-31;
+      const along = .866*wingX - .5*wingY;
+      const across = .5*wingX + .866*wingY;
+      const foldedX = .866*along*.46 + .5*across*.23;
+      const foldedY = -.5*along*.46 + .866*across*.23;
+      const cos = Math.cos(1.1), sin = Math.sin(1.1);
+      const dx = foldedX*cos - foldedY*sin;
+      const dy = foldedX*sin + foldedY*cos;
+      return {...point,x:30+dx,y:18+dy};
+    }) : [];
     const frames = rig?.getImageData(0, 0, rig.canvas.width, rig.canvas.height);
     let cinematic = Boolean(frames && root.classList.contains('cv-intro') && !motion.matches);
     let onScreen = true;
@@ -104,27 +111,8 @@
     let idleStart;
     let lastFrame = -Infinity;
 
-    function nearWingPose(open, fold) {
-      const sweep = mix(mix(.48,-.08,open),1.1,fold);
-      const cos = Math.cos(sweep), sin = Math.sin(sweep);
-      const span = mix(.63,.89,open);
-      const depth = mix(.64,.84,open);
-      return (x,y) => {
-        const wingX = x-35, wingY = y-31;
-        const along = .866*wingX - .5*wingY;
-        const across = .5*wingX + .866*wingY;
-        const foldedX = .866*along*.46 + .5*across*.23;
-        const foldedY = -.5*along*.46 + .866*across*.23;
-        const dx = mix(wingX*span,foldedX,fold);
-        const dy = mix(wingY*depth,foldedY,fold);
-        return [dx*cos - dy*sin,dx*sin + dy*cos];
-      };
-    }
-
-    const restingWingPose = nearWingPose(1, 1);
-
-    function drawBranch(context, left, top, cell, line, opacity = 1) {
-      plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83 * opacity, cell*1.55);
+    function drawBranch(context, left, top, cell, line) {
+      plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83, cell*1.55);
     }
 
     function drawPerch(context, left, top, cell, line, t) {
@@ -151,93 +139,11 @@
         ];
       }
       plot(context, perched, pose, 1, cell*1.55);
-      if (nearWing) {
-        plot(context, nearWing, (x,y) => {
-          const [dx,dy] = restingWingPose(x,y);
-          return pose(30+dx,18+dy);
-        },foldedWingOpacity,cell*1.55);
-      }
+      plot(context, foldedWing, pose, foldedWingOpacity, cell*1.55);
       const [eyeX,eyeY] = pose(13.1,3.1);
       context.globalAlpha = blink ? .55 : .78;
       context.fillStyle = blink ? palette[0] : '#a3a9b5';
       context.fillText(blink ? '–' : '·',eyeX,eyeY);
-      context.globalAlpha = 1;
-    }
-
-    function drawLanding(context, bounds, goal, cell, line, now) {
-      const approach = clamp((now - returnStart) / (touchdown - returnStart));
-      const ground = clamp((now - touchdown) / (landingEnd - touchdown));
-      const arrival = 1 - (1 - approach) ** 1.85;
-      const flare = ease((approach - .45) / .55);
-      const reach = ease((approach - .58) / .35);
-      const weight = Math.sin(Math.PI * clamp(ground / .4)) ** 2;
-      const pitch = mix(-.67, 0, flare) + .037 * weight;
-      const scale = mix(.70, 1, ease(approach));
-      const originX = mix(bounds.width + 28 * cell, goal.left + 42 * cell, arrival);
-      const targetY = goal.top + 31 * line;
-      const originY = targetY + (-17*(1-ease((approach-.19)/.81)) + 1.5*weight)*line;
-      const cos = Math.cos(pitch), sin = Math.sin(pitch);
-
-      drawBranch(context, goal.left, goal.top, cell, line, ease((now - returnStart) / 420));
-
-      function place(x,y) {
-        return [
-          originX + (x*cos - y*sin)*cell*scale,
-          originY + (x*sin + y*cos)*line*scale,
-        ];
-      }
-
-      function birdPose(x,y) {
-        const feet = x < 39 ? ease((y-39)/13) : 0;
-        const tucked = feet * (1-reach);
-        const head = 1-ease((y-7)/15);
-        const px = x-31;
-        const py = y-27;
-        // Stabilize the head as the chest rotates up. Retract both feet under
-        // the body during the glide and plant them before the wings settle.
-        const neckAngle = -.76*pitch*head;
-        const neckX = x-17, neckY = y-12;
-        const correctionX = neckX*Math.cos(neckAngle)-neckY*Math.sin(neckAngle)-neckX;
-        const correctionY = neckX*Math.sin(neckAngle)+neckY*Math.cos(neckAngle)-neckY;
-        const [xScreen,yScreen] = place(px+10*tucked+correctionX,py-16*tucked+correctionY);
-        const planted = now >= touchdown ? feet : 0;
-        return [
-          mix(xScreen,goal.left+(11+x)*cell,planted),
-          mix(yScreen,goal.top+(4+y)*line,planted),
-        ];
-      }
-
-      const open = ease((approach - .32) / .55);
-      const farFold = ease((ground - .03) / .77);
-      const nearFold = ease((ground - .10) / .82);
-
-      // Tuck the far wing behind the chest just ahead of the near wing.
-      const farSweep = mix(.24,-.15,open) - .84*farFold;
-      const farCos = Math.cos(farSweep), farSin = Math.sin(farSweep);
-      const farOpacity = mix(.68,.20,farFold) * (1 - ease((farFold - .74) / .26));
-      if (farWing && farOpacity > 0) {
-        plot(context, farWing, (x,y) => {
-          const dx = (x-34) * mix(mix(.58,.74,open),.15,farFold);
-          const dy = (y-26) * mix(mix(.58,1.06,open),.24,farFold);
-          return place(-4 + dx*farCos - dy*farSin,-10 + 4*farFold + dx*farSin + dy*farCos);
-        },farOpacity,cell*scale*1.55);
-      }
-
-      plot(context, perched, birdPose, 1, cell*scale*1.55);
-      if (nearWing) {
-        const wingPose = nearWingPose(open, nearFold);
-        // Compensate for the denser glyphs as the feathers gather against the body.
-        const opacity = mix(.89,foldedWingOpacity,nearFold);
-        plot(context, nearWing, (x,y) => {
-          const [dx,dy] = wingPose(x,y);
-          return place(-1+dx,-9+dy);
-        },opacity,cell*scale*1.55);
-      }
-
-      const [eyeX, eyeY] = birdPose(13.1,3.1);
-      context.globalAlpha = .78;
-      context.fillStyle = '#a3a9b5';
-      context.fillText('·',eyeX,eyeY);
       context.globalAlpha = 1;
     }
 
@@ -252,10 +158,10 @@
       }
 
       const t = now - (start ?? now);
-      if (t >= landingEnd) {
-        root.classList.add('cv-releasing');
+      if (t >= flightEnd) {
+        if (t >= revealStart) root.classList.add('cv-releasing');
         drawPerch(context, goal.left, goal.top, cell, line, 0);
-        if (t < landingEnd + revealTime) return;
+        if (t < revealStart + revealTime) return;
         cinematic = false;
         idleStart = now;
         release();
@@ -263,8 +169,6 @@
         return;
       }
 
-      if (t >= returnStart) drawLanding(context, bounds, goal, cell, line, t);
-      if (t >= flightEnd) return;
       const progress = clamp(t / flightEnd);
 
       const index = Math.min(reference.frames - 1, Math.floor(t * reference.fps / 1000));
@@ -287,8 +191,6 @@
           const tone = light / 255 * (.7 + grain * .29);
           const px = left + x * step;
           const py = top + y * step;
-          // Keep the original foreground pass in front of the returning bird.
-          if (t >= returnStart) context.clearRect(px, py, step + 1, step + 1);
           context.fillStyle = palette[Math.floor(tone * palette.length)];
           context.fillText(glyphs[Math.floor(tone * glyphs.length)], px + step/2, py + step/2);
         }
