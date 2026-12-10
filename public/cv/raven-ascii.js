@@ -6,8 +6,11 @@
   const glyphs = '.:+*=#%@';
   const palette = ['#333741', '#515661', '#737986', '#9299a7', '#afb6c3', '#d5dbe6'];
   const grid = { width: 92, height: 70 };
-  const touchdown = 4930;
-  const landingEnd = touchdown + 390;
+  const reference = { width: 176, height: 99, columns: 10, frames: 158, fps: 30 };
+  const flightEnd = reference.frames * 1000 / reference.fps;
+  const returnStart = flightEnd - 67;
+  const touchdown = returnStart + 1620;
+  const landingEnd = touchdown + 370;
   const revealTime = 700;
   const fullFlight = root.classList.contains('cv-intro');
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -85,12 +88,14 @@
   Promise.all([
     load('/cv/raven-idle.png'),
     load('/cv/raven-branch.png'),
+    fullFlight ? load('/cv/raven-reference-motion.png').catch(() => null) : null,
     fullFlight ? load('/cv/raven-landing-wing.png').catch(() => null) : null,
-  ]).then(([bird, branch, wing]) => {
+  ]).then(([bird, branch, rig, wing]) => {
     const perched = sample(bird, 0, 67, 58, .23);
     const perch = sample(branch, 0, 88, 14, .13);
     const wingPoints = wing && sample(wing, 0, 67, 67, .23);
-    let cinematic = Boolean(wingPoints && root.classList.contains('cv-intro') && !motion.matches);
+    const frames = rig?.getImageData(0, 0, rig.canvas.width, rig.canvas.height);
+    let cinematic = Boolean(frames && root.classList.contains('cv-intro') && !motion.matches);
     let onScreen = true;
     let frame = 0;
     let start;
@@ -132,96 +137,55 @@
       context.globalAlpha = 1;
     }
 
-    function drawFlight(context, bounds, goal, cell, line, now) {
-      const progress = clamp(now / touchdown);
-      const fold = ease((now - touchdown) / (landingEnd - touchdown));
-      const crouch = Math.sin(fold * Math.PI) * 1.45;
-      const endX = goal.left + 42 * cell;
-      const endY = goal.top + 31 * line;
-      const W = bounds.width;
-      const H = bounds.height;
-      // The opening points trace the distant right-to-left pass in IMG_8224.
-      // Continue that pass in one bank so the same body can reach the perch.
-      const path = [
-        [.88*W,.22*H], [.76*W,.21*H], [.49*W,.23*H], [.24*W,.34*H],
-        [.30*W,.48*H], [.61*W,.46*H], [.81*W,.34*H],
-        [mix(endX,.79*W,.34),mix(endY,.30*H,.36)], [endX,endY],
-      ];
-      const along = progress * (path.length - 1);
-      const segment = Math.min(path.length - 2, Math.floor(along));
-      const t = along - segment;
-      const a = path[Math.max(0,segment - 1)];
-      const b = path[segment];
-      const c = path[segment + 1];
-      const d = path[Math.min(path.length - 1,segment + 2)];
-      function coordinate(axis) {
-        const incoming = (c[axis] - a[axis]) * .5;
-        const outgoing = segment === path.length - 2 ? 0 : (d[axis] - b[axis]) * .5;
-        return (2*t**3-3*t*t+1)*b[axis] + (t**3-2*t*t+t)*incoming +
-          (3*t*t-2*t**3)*c[axis] + (t**3-t*t)*outgoing;
-      }
-      let originX = coordinate(0);
-      let originY = coordinate(1);
-
-      const leftBank = ease((progress-.34)/.20);
-      const rightBank = ease((progress-.71)/.18);
-      const yaw = Math.PI*(leftBank - rightBank);
-      const horizontal = Math.cos(yaw);
-      const depth = Math.sin(yaw);
-      const size = mix(.21,.91,ease(progress/.7)) + .09*ease((progress-.81)/.19);
-      const pitch = (-.32 + .20 * Math.sin(progress*2*Math.PI)) * (1-ease((progress-.69)/.31));
+    function drawLanding(context, bounds, goal, cell, line, now) {
+      const approach = clamp((now - returnStart) / (touchdown - returnStart));
+      // Ease in while outside the viewport, then glide before braking at the branch.
+      const glide = ease(approach);
+      const contact = ease((approach - .45) / .55);
+      const straighten = ease((approach - .38) / .62);
+      const tuck = 1 - ease((approach - .48) / .40);
+      const fold = ease((now - touchdown + 65) / (landingEnd - touchdown + 65));
+      const crouch = Math.sin(fold * Math.PI) * 1.15;
+      const originX = mix(bounds.width + 35 * cell, goal.left + 42 * cell, glide);
+      const branchY = goal.top + 31 * line;
+      const originY = mix(branchY - 13 * line, branchY, contact);
+      const scale = mix(.65, 1, ease((approach - .24) / .76));
+      const pitch = -.18 * (1 - straighten);
       const cos = Math.cos(pitch), sin = Math.sin(pitch);
-      const feet = ease((progress-.79)/.17);
-      const lift = (Math.cos(progress*Math.PI*13) * (1 - ease((progress-.81)/.16)));
-      const opacity = ease(progress/.054);
+      const downstroke = ease((approach - .32) / .25) - ease((approach - .57) / .27);
+      const flare = ease((approach - .66) / .20);
+      const stroke = -.83*downstroke + .48*flare;
 
-      drawBranch(context, goal.left, goal.top, cell, line, ease((progress - .71) / .19));
+      drawBranch(context, goal.left, goal.top, cell, line, ease((now - returnStart) / 420));
 
-      function place(x, y, z) {
-        const facing = x * horizontal + (y*.12 + z)*depth;
+      function place(x, y) {
         return [
-          originX + (facing*cos - y*sin)*cell*size,
-          originY + (facing*sin + y*cos)*line*size,
+          originX + (x * cos - y * sin) * cell * scale,
+          originY + (x * sin + y * cos) * line * scale,
         ];
       }
-      function body(x,y) {
-        const leg = x < 39 ? ease((y - 40) / 12) : 0;
-        const tuck = leg * (1-feet);
-        const thickness = 13*(Math.abs(x-30)/32)**1.45;
-        return place(x - 31 - tuck*5, y - 27 - tuck*10 + crouch*(1-leg), thickness);
-      }
-      function wingPose(far) {
-        const span = (far ? .58 : .88) * (1-fold);
-        const sweep = (far ? .34 : -.26) + lift * (far ? -.29 : .48);
-        const wc = Math.cos(sweep), ws = Math.sin(sweep);
-        const beat = (far ? .69 : .60) + lift * (far ? .61 : .88);
-        return (x,y) => {
-          const dx = (x-29)*span;
-          const dy = (y-42)*span*beat;
-          const reach = (far ? -1 : 1) * dx * .88;
-          return place(4 + dx*wc - dy*ws, -6 + dx*ws + dy*wc, reach);
-        };
+      function wings(far) {
+        if (!wingPoints || fold >= 1) return;
+        const span = (far ? .55 : .82) * (1 - fold);
+        const turn = (far ? .27 : -.18) + stroke * (far ? -.20 : .32);
+        const wc = Math.cos(turn), ws = Math.sin(turn);
+        const lift = (far ? .68 : .65) + stroke * (far ? .42 : .63);
+        plot(context, wingPoints, (x,y) => {
+          const dx = (x - 29) * span;
+          const dy = (y - 42) * span * lift;
+          return place(4 + dx*wc - dy*ws, -6 + dx*ws + dy*wc);
+        },(far ? .53 : .89) * Math.min(1, 2*(1-fold)),cell*scale*1.55);
       }
 
-      const far = wingPose(true);
-      const near = wingPose(false);
-      if (progress < .99) {
-        const box = [[0,0],[0,58],[67,0],[67,58]].map(([x,y])=>body(x,y));
-        const corners = [[16,0],[16,55],[60,0],[60,55]];
-        for (const [x,y] of corners) box.push(far(x,y),near(x,y));
-        const xs = box.map(point=>point[0]), ys = box.map(point=>point[1]);
-        const pad = cell * size;
-        originX += Math.max(0,pad-Math.min(...xs)) - Math.max(0,Math.max(...xs)-W+pad);
-        originY += Math.max(0,pad-Math.min(...ys)) - Math.max(0,Math.max(...ys)-H+pad);
-      }
+      wings(true);
+      plot(context, perched, (x,y) => {
+        const legs = x < 39 ? ease((y - 40) / 12) : 0;
+        return place(x - 31 - legs * tuck * 5, y - 27 - legs * tuck * 10 + crouch * (1 - legs));
+      },1,cell*scale*1.55);
+      wings(false);
 
-      const font = cell*size*1.55;
-      const wings = opacity*Math.min(1,2*(1-fold));
-      plot(context, wingPoints, far, wings*.48, font);
-      plot(context, perched, body, opacity, font);
-      plot(context, wingPoints, near, wings*.88, font);
-      const [eyeX, eyeY] = body(13.1,3.1);
-      context.globalAlpha = .78*opacity;
+      const [eyeX, eyeY] = place(13.1 - 31, 3.1 - 27 + crouch);
+      context.globalAlpha = .78;
       context.fillStyle = '#a3a9b5';
       context.fillText('·',eyeX,eyeY);
       context.globalAlpha = 1;
@@ -249,7 +213,36 @@
         return;
       }
 
-      drawFlight(context, bounds, goal, cell, line, t);
+      if (t >= returnStart) drawLanding(context, bounds, goal, cell, line, t);
+      if (t >= flightEnd) return;
+      const progress = clamp(t / flightEnd);
+
+      const index = Math.min(reference.frames - 1, Math.floor(t * reference.fps / 1000));
+      const originX = index % reference.columns * reference.width;
+      const originY = Math.floor(index / reference.columns) * reference.height;
+      const widthScale = bounds.width / reference.width;
+      const heightScale = bounds.height / reference.height;
+      // Keep the original shot composition. Wide frames fill the scene, and
+      // portrait screens push in on the foreground wing as it sweeps past.
+      const push = bounds.width < bounds.height ? ease((progress - .75) / .21) : 1;
+      const step = mix(Math.min(widthScale,heightScale),Math.max(widthScale,heightScale),push);
+      const left = (bounds.width - reference.width * step) / 2;
+      const top = (bounds.height - reference.height * step) / 2;
+      context.font = `600 ${Math.max(2, step * 1.48)}px ui-monospace, Menlo, Consolas, monospace`;
+      for (let y = 0; y < reference.height; y++) {
+        for (let x = 0; x < reference.width; x++) {
+          const light = frames.data[((originY + y) * frames.width + originX + x) * 4];
+          if (light < 21) continue;
+          const grain = ((x * 37 + y * 19 + x * y % 17) % 41) / 40;
+          const tone = light / 255 * (.7 + grain * .29);
+          const px = left + x * step;
+          const py = top + y * step;
+          // Keep the original foreground pass in front of the returning bird.
+          if (t >= returnStart) context.clearRect(px, py, step + 1, step + 1);
+          context.fillStyle = palette[Math.floor(tone * palette.length)];
+          context.fillText(glyphs[Math.floor(tone * glyphs.length)], px + step/2, py + step/2);
+        }
+      }
     }
 
     function tick(now) {
