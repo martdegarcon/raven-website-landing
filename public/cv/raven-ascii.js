@@ -8,6 +8,9 @@
   const grid = { width: 92, height: 70 };
   const reference = { width: 176, height: 99, columns: 10, frames: 158, fps: 30 };
   const flightEnd = reference.frames * 1000 / reference.fps;
+  const returnStart = flightEnd - 67;
+  const touchdown = returnStart + 1350;
+  const landingEnd = touchdown + 370;
   const revealTime = 700;
   const fullFlight = root.classList.contains('cv-intro');
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -86,9 +89,11 @@
     load('/cv/raven-idle.png'),
     load('/cv/raven-branch.png'),
     fullFlight ? load('/cv/raven-reference-motion.png').catch(() => null) : null,
-  ]).then(([bird, branch, rig]) => {
+    fullFlight ? load('/cv/raven-landing-wing.png').catch(() => null) : null,
+  ]).then(([bird, branch, rig, wing]) => {
     const perched = sample(bird, 0, 67, 58, .23);
     const perch = sample(branch, 0, 88, 14, .13);
+    const wingPoints = wing && sample(wing, 0, 67, 67, .23);
     const frames = rig?.getImageData(0, 0, rig.canvas.width, rig.canvas.height);
     let cinematic = Boolean(frames && root.classList.contains('cv-intro') && !motion.matches);
     let onScreen = true;
@@ -97,8 +102,12 @@
     let idleStart;
     let lastFrame = -Infinity;
 
-    function drawPerch(context, left, top, cell, line, t, opacity = 1) {
+    function drawBranch(context, left, top, cell, line, opacity = 1) {
       plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83 * opacity, cell*1.55);
+    }
+
+    function drawPerch(context, left, top, cell, line, t) {
+      drawBranch(context, left, top, cell, line);
       // Hold between glances. The head turns around the neck while feet and
       // tail stay planted, and the eye closes briefly at the end of a glance.
       const phase = t % 9.7;
@@ -120,11 +129,62 @@
           top+(19+dx*Math.sin(angle)+dy*Math.cos(angle)-feather*shoulder)*line,
         ];
       }
-      plot(context, perched, pose, opacity, cell*1.55);
+      plot(context, perched, pose, 1, cell*1.55);
       const [eyeX,eyeY] = pose(13.1,3.1);
-      context.globalAlpha = opacity * (blink ? .55 : .78);
+      context.globalAlpha = blink ? .55 : .78;
       context.fillStyle = blink ? palette[0] : '#a3a9b5';
       context.fillText(blink ? '–' : '·',eyeX,eyeY);
+      context.globalAlpha = 1;
+    }
+
+    function drawLanding(context, bounds, goal, cell, line, now) {
+      const approach = clamp((now - returnStart) / (touchdown - returnStart));
+      // Ease out of the horizontal approach and settle over two planted feet.
+      const brake = 1 - (1 - approach) ** 2.5;
+      const contact = ease((approach - .47) / .53);
+      const straighten = ease((approach - .35) / .65);
+      const tuck = 1 - ease((approach - .35) / .43);
+      const fold = ease((now - touchdown + 90) / (landingEnd - touchdown + 90));
+      const crouch = Math.sin(fold * Math.PI) * 1.45;
+      const originX = mix(bounds.width + 29 * cell, goal.left + 42 * cell, brake);
+      const originY = goal.top + (31 - (1 - contact) * (9 + 5 * Math.sin(approach * Math.PI))) * line;
+      const scale = mix(.72, 1, contact);
+      const pitch = -.32 * (1 - straighten);
+      const cos = Math.cos(pitch), sin = Math.sin(pitch);
+      const stroke = Math.sin(approach * Math.PI * 4.2) * (1 - ease((approach - .54) / .41));
+
+      drawBranch(context, goal.left, goal.top, cell, line, ease((now - returnStart) / 420));
+
+      function place(x, y) {
+        return [
+          originX + (x * cos - y * sin) * cell * scale,
+          originY + (x * sin + y * cos) * line * scale,
+        ];
+      }
+      function wings(far) {
+        if (!wingPoints || fold >= 1) return;
+        const span = (far ? .55 : .82) * (1 - fold);
+        const turn = (far ? .32 : -.32) + stroke * (far ? -.25 : .50);
+        const wc = Math.cos(turn), ws = Math.sin(turn);
+        const lift = (far ? .78 : .63) + stroke * (far ? .5 : .81);
+        plot(context, wingPoints, (x,y) => {
+          const dx = (x - 29) * span;
+          const dy = (y - 42) * span * lift;
+          return place(4 + dx*wc - dy*ws, -6 + dx*ws + dy*wc);
+        },(far ? .53 : .89) * Math.min(1, 2*(1-fold)),cell*scale*1.55);
+      }
+
+      wings(true);
+      plot(context, perched, (x,y) => {
+        const legs = x < 39 ? ease((y - 40) / 12) : 0;
+        return place(x - 31 - legs * tuck * 5, y - 27 - legs * tuck * 10 + crouch * (1 - legs));
+      },1,cell*scale*1.55);
+      wings(false);
+
+      const [eyeX, eyeY] = place(13.1 - 31, 3.1 - 27 + crouch);
+      context.globalAlpha = .78;
+      context.fillStyle = '#a3a9b5';
+      context.fillText('·',eyeX,eyeY);
       context.globalAlpha = 1;
     }
 
@@ -139,10 +199,10 @@
       }
 
       const t = now - (start ?? now);
-      if (t >= flightEnd) {
+      if (t >= landingEnd) {
         root.classList.add('cv-releasing');
         drawPerch(context, goal.left, goal.top, cell, line, 0);
-        if (t < flightEnd + revealTime) return;
+        if (t < landingEnd + revealTime) return;
         cinematic = false;
         idleStart = now;
         release();
@@ -150,9 +210,9 @@
         return;
       }
 
+      if (t >= returnStart) drawLanding(context, bounds, goal, cell, line, t);
+      if (t >= flightEnd) return;
       const progress = clamp(t / flightEnd);
-      const reveal = ease((progress - .87) / .10);
-      if (reveal > 0) drawPerch(context, goal.left, goal.top, cell, line, 0, reveal);
 
       const index = Math.min(reference.frames - 1, Math.floor(t * reference.fps / 1000));
       const originX = index % reference.columns * reference.width;
@@ -174,8 +234,8 @@
           const tone = light / 255 * (.7 + grain * .29);
           const px = left + x * step;
           const py = top + y * step;
-          // The foreground pass occludes the perched raven at the end of the shot.
-          if (reveal > 0) context.clearRect(px, py, step + 1, step + 1);
+          // Keep the original foreground pass in front of the returning bird.
+          if (t >= returnStart) context.clearRect(px, py, step + 1, step + 1);
           context.fillStyle = palette[Math.floor(tone * palette.length)];
           context.fillText(glyphs[Math.floor(tone * glyphs.length)], px + step/2, py + step/2);
         }
