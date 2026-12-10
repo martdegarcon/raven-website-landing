@@ -9,8 +9,8 @@
   const reference = { width: 176, height: 99, columns: 10, frames: 158, fps: 30 };
   const flightEnd = reference.frames * 1000 / reference.fps;
   const returnStart = flightEnd - 67;
-  const touchdown = returnStart + 1620;
-  const landingEnd = touchdown + 370;
+  const touchdown = returnStart + 1470;
+  const landingEnd = touchdown + 430;
   const revealTime = 700;
   const fullFlight = root.classList.contains('cv-intro');
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -139,52 +139,66 @@
 
     function drawLanding(context, bounds, goal, cell, line, now) {
       const approach = clamp((now - returnStart) / (touchdown - returnStart));
-      // Ease in while outside the viewport, then glide before braking at the branch.
-      const glide = ease(approach);
-      const contact = ease((approach - .45) / .55);
-      const straighten = ease((approach - .38) / .62);
-      const tuck = 1 - ease((approach - .48) / .40);
-      const fold = ease((now - touchdown + 65) / (landingEnd - touchdown + 65));
-      const crouch = Math.sin(fold * Math.PI) * 1.15;
-      const originX = mix(bounds.width + 35 * cell, goal.left + 42 * cell, glide);
-      const branchY = goal.top + 31 * line;
-      const originY = mix(branchY - 13 * line, branchY, contact);
-      const scale = mix(.65, 1, ease((approach - .24) / .76));
-      const pitch = -.18 * (1 - straighten);
+      const ground = clamp((now - touchdown) / (landingEnd - touchdown));
+      const arrival = 1 - (1 - approach) ** 1.85;
+      const flare = ease((approach - .45) / .55);
+      const reach = ease((approach - .58) / .35);
+      const fold = ease(ground);
+      const weight = Math.sin(Math.PI * ground) ** 2;
+      const pitch = mix(-.67, 0, flare) + .037 * weight;
+      const scale = mix(.70, 1, ease(approach));
+      const originX = mix(bounds.width + 28 * cell, goal.left + 42 * cell, arrival);
+      const targetY = goal.top + 31 * line;
+      const originY = targetY + (-17*(1-ease((approach-.19)/.81)) + 1.5*weight)*line;
       const cos = Math.cos(pitch), sin = Math.sin(pitch);
-      const downstroke = ease((approach - .32) / .25) - ease((approach - .57) / .27);
-      const flare = ease((approach - .66) / .20);
-      const stroke = -.83*downstroke + .48*flare;
 
       drawBranch(context, goal.left, goal.top, cell, line, ease((now - returnStart) / 420));
 
-      function place(x, y) {
+      function place(x,y) {
         return [
-          originX + (x * cos - y * sin) * cell * scale,
-          originY + (x * sin + y * cos) * line * scale,
+          originX + (x*cos - y*sin)*cell*scale,
+          originY + (x*sin + y*cos)*line*scale,
         ];
       }
+
+      function birdPose(x,y) {
+        const feet = x < 39 ? ease((y-39)/13) : 0;
+        const tucked = feet * (1-reach);
+        const head = 1-ease((y-7)/15);
+        const px = x-31;
+        const py = y-27;
+        // Stabilize the head as the chest rotates up. Retract both feet under
+        // the body during the glide and plant them before the wings settle.
+        const neckAngle = -.76*pitch*head;
+        const neckX = x-17, neckY = y-12;
+        const correctionX = neckX*Math.cos(neckAngle)-neckY*Math.sin(neckAngle)-neckX;
+        const correctionY = neckX*Math.sin(neckAngle)+neckY*Math.cos(neckAngle)-neckY;
+        const [xScreen,yScreen] = place(px+10*tucked+correctionX,py-16*tucked+correctionY);
+        const planted = now >= touchdown ? feet : 0;
+        return [
+          mix(xScreen,goal.left+(11+x)*cell,planted),
+          mix(yScreen,goal.top+(4+y)*line,planted),
+        ];
+      }
+
       function wings(far) {
         if (!wingPoints || fold >= 1) return;
-        const span = (far ? .55 : .82) * (1 - fold);
-        const turn = (far ? .27 : -.18) + stroke * (far ? -.20 : .32);
-        const wc = Math.cos(turn), ws = Math.sin(turn);
-        const lift = (far ? .68 : .65) + stroke * (far ? .42 : .63);
+        const beat = Math.sin((approach-.10)*Math.PI*2.7) * (1-flare);
+        const sweep = mix(1.42,.47,flare) + .28*beat + 1.42*fold;
+        const span = (far ? .58 : .88) * (1-.60*fold);
+        const lift = (far ? .56 : .69) + .20*beat;
+        const wc = Math.cos(sweep), ws = Math.sin(sweep);
         plot(context, wingPoints, (x,y) => {
-          const dx = (x - 29) * span;
-          const dy = (y - 42) * span * lift;
-          return place(4 + dx*wc - dy*ws, -6 + dx*ws + dy*wc);
-        },(far ? .53 : .89) * Math.min(1, 2*(1-fold)),cell*scale*1.55);
+          const dx = (x-29)*span;
+          const dy = (y-42)*span*lift;
+          return place(3 + dx*wc - dy*ws,-9 + dx*ws + dy*wc);
+        },(far ? .49 : .86) * (1-ease((fold-.48)/.52)),cell*scale*1.55);
       }
 
       wings(true);
-      plot(context, perched, (x,y) => {
-        const legs = x < 39 ? ease((y - 40) / 12) : 0;
-        return place(x - 31 - legs * tuck * 5, y - 27 - legs * tuck * 10 + crouch * (1 - legs));
-      },1,cell*scale*1.55);
+      plot(context, perched, birdPose, 1, cell*scale*1.55);
       wings(false);
-
-      const [eyeX, eyeY] = place(13.1 - 31, 3.1 - 27 + crouch);
+      const [eyeX, eyeY] = birdPose(13.1,3.1);
       context.globalAlpha = .78;
       context.fillStyle = '#a3a9b5';
       context.fillText('·',eyeX,eyeY);
