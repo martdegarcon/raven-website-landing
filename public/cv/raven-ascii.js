@@ -10,7 +10,7 @@
   const flightEnd = reference.frames * 1000 / reference.fps;
   const returnStart = flightEnd - 67;
   const touchdown = returnStart + 1470;
-  const landingEnd = touchdown + 430;
+  const landingEnd = touchdown + 960;
   const revealTime = 700;
   const fullFlight = root.classList.contains('cv-intro');
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -144,8 +144,7 @@
       const arrival = 1 - (1 - approach) ** 1.85;
       const flare = ease((approach - .45) / .55);
       const reach = ease((approach - .58) / .35);
-      const fold = ease(ground);
-      const weight = Math.sin(Math.PI * ground) ** 2;
+      const weight = Math.sin(Math.PI * clamp(ground / .4)) ** 2;
       const pitch = mix(-.67, 0, flare) + .037 * weight;
       const scale = mix(.70, 1, ease(approach));
       const originX = mix(bounds.width + 28 * cell, goal.left + 42 * cell, arrival);
@@ -183,29 +182,38 @@
       }
 
       const open = ease((approach - .32) / .55);
-      const settle = 1 - ease((fold - .40) / .60);
+      const farFold = ease((ground - .03) / .77);
+      const nearFold = ease((ground - .10) / .82);
 
-      // Each wing has its own profile and pivots at the shoulder. Move the
-      // distant wing behind the torso, then fold the near one over its flank.
-      const farSweep = mix(.24,-.15,open) - .24*fold;
+      // Tuck the far wing behind the chest just ahead of the near wing.
+      const farSweep = mix(.24,-.15,open) - .84*farFold;
       const farCos = Math.cos(farSweep), farSin = Math.sin(farSweep);
-      if (farWing && settle > 0) {
+      const farOpacity = mix(.68,.20,farFold) * (1 - ease((farFold - .74) / .26));
+      if (farWing && farOpacity > 0) {
         plot(context, farWing, (x,y) => {
-          const dx = (x-34) * mix(.58,.74,open) * (1-.76*fold);
-          const dy = (y-26) * mix(.58,1.06,open) * (1-.55*fold);
-          return place(-4 + dx*farCos - dy*farSin,-10 + dx*farSin + dy*farCos);
-        },.68*settle,cell*scale*1.55);
+          const dx = (x-34) * mix(mix(.58,.74,open),.15,farFold);
+          const dy = (y-26) * mix(mix(.58,1.06,open),.24,farFold);
+          return place(-4 + dx*farCos - dy*farSin,-10 + 4*farFold + dx*farSin + dy*farCos);
+        },farOpacity,cell*scale*1.55);
       }
 
       plot(context, perched, birdPose, 1, cell*scale*1.55);
-      const nearSweep = mix(.48,-.08,open) + .82*fold;
+      const nearSweep = mix(mix(.48,-.08,open),1.1,nearFold);
       const nearCos = Math.cos(nearSweep), nearSin = Math.sin(nearSweep);
-      if (nearWing && settle > 0) {
+      // As the feathers gather, reduce the opacity to offset the overlapping
+      // glyphs. Blend the folded wing into the resting feathers at the end.
+      const nearOpacity = mix(.89,.27,nearFold) * (1 - ease((ground - .77) / .23));
+      if (nearWing && nearOpacity > 0) {
         plot(context, nearWing, (x,y) => {
-          const dx = (x-35) * mix(.63,.89,open) * (1-.37*fold);
-          const dy = (y-31) * mix(.64,.84,open) * (1-.61*fold);
+          const wingX = x-35, wingY = y-31;
+          const along = .866*wingX - .5*wingY;
+          const across = .5*wingX + .866*wingY;
+          const foldedX = .866*along*.46 + .5*across*.23;
+          const foldedY = -.5*along*.46 + .866*across*.23;
+          const dx = mix(wingX * mix(.63,.89,open),foldedX,nearFold);
+          const dy = mix(wingY * mix(.64,.84,open),foldedY,nearFold);
           return place(-1 + dx*nearCos - dy*nearSin,-9 + dx*nearSin + dy*nearCos);
-        },.89*settle,cell*scale*1.55);
+        },nearOpacity,cell*scale*1.55);
       }
 
       const [eyeX, eyeY] = birdPose(13.1,3.1);
