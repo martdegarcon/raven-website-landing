@@ -8,7 +8,8 @@
   const grid = { width: 92, height: 70 };
   const reference = { width: 176, height: 99, columns: 10, frames: 158, fps: 30 };
   const flightEnd = reference.frames * 1000 / reference.fps;
-  const revealStart = flightEnd + 220;
+  const perchRevealTime = 720;
+  const revealStart = flightEnd + perchRevealTime + 120;
   const revealTime = 700;
   const foldedWingOpacity = .39;
   const fullFlight = root.classList.contains('cv-intro');
@@ -72,11 +73,16 @@
     return { context, bounds };
   }
 
-  function plot(context, points, pose, opacity, font) {
+  function plot(context, points, pose, opacity, font, reveal) {
     if (opacity <= 0) return;
     context.globalAlpha = opacity;
     context.font = `600 ${Math.max(2, font)}px ui-monospace, Menlo, Consolas, monospace`;
     for (const point of points) {
+      if (reveal) {
+        const visibility = reveal(point.x, point.y);
+        if (visibility <= 0) continue;
+        context.globalAlpha = opacity * visibility;
+      }
       const [x, y] = pose(point.x, point.y);
       context.fillStyle = point.color;
       context.fillText(point.glyph, x, y);
@@ -111,12 +117,16 @@
     let idleStart;
     let lastFrame = -Infinity;
 
-    function drawBranch(context, left, top, cell, line) {
-      plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83, cell*1.55);
-    }
-
-    function drawPerch(context, left, top, cell, line, t) {
-      drawBranch(context, left, top, cell, line);
+    function drawPerch(context, left, top, cell, line, t, appearance = 1) {
+      plot(context, perch, (x,y) => [left+(2+x)*cell,top+(54+y)*line], .83 * ease(appearance / .46), cell*1.55);
+      // Bring the ASCII silhouette in from the feet, with overlapping fades
+      // so the rows appear gradually and the feet stay on the branch.
+      const reveal = appearance < 1
+        ? (x,y) => {
+            const delay = .10 + .37 * (1 - clamp(y / 56)) + .07 * (1 + Math.sin(x*.71 + y*.41)) / 2;
+            return ease((appearance - delay) / .46);
+          }
+        : null;
       // Hold between glances. The head turns around the neck while feet and
       // tail stay planted, and the eye closes briefly at the end of a glance.
       const phase = t % 9.7;
@@ -138,10 +148,10 @@
           top+(19+dx*Math.sin(angle)+dy*Math.cos(angle)-feather*shoulder)*line,
         ];
       }
-      plot(context, perched, pose, 1, cell*1.55);
-      plot(context, foldedWing, pose, foldedWingOpacity, cell*1.55);
+      plot(context, perched, pose, 1, cell*1.55, reveal);
+      plot(context, foldedWing, pose, foldedWingOpacity, cell*1.55, reveal);
       const [eyeX,eyeY] = pose(13.1,3.1);
-      context.globalAlpha = blink ? .55 : .78;
+      context.globalAlpha = (blink ? .55 : .78) * (reveal?.(13.1,3.1) ?? 1);
       context.fillStyle = blink ? palette[0] : '#a3a9b5';
       context.fillText(blink ? '–' : '·',eyeX,eyeY);
       context.globalAlpha = 1;
@@ -160,7 +170,7 @@
       const t = now - (start ?? now);
       if (t >= flightEnd) {
         if (t >= revealStart) root.classList.add('cv-releasing');
-        drawPerch(context, goal.left, goal.top, cell, line, 0);
+        drawPerch(context, goal.left, goal.top, cell, line, 0, clamp((t - flightEnd) / perchRevealTime));
         if (t < revealStart + revealTime) return;
         cinematic = false;
         idleStart = now;
