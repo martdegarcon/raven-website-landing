@@ -797,6 +797,7 @@
 
   .home-services .cards {
     position: relative;
+    z-index: auto;
     background-color: transparent;
     width: 100%;
     height: max-content;
@@ -812,9 +813,10 @@
     display: block;
   }
 
-  .home-services .card {
+  .home-services .cards-container .card {
     opacity: 1 !important;
     transform: none !important;
+    aspect-ratio: auto;
     max-width: 400px;
     width: 100%;
     margin: 2rem auto;
@@ -826,6 +828,9 @@
 
   .home-services .cards-container .card .card-wrapper {
     animation: none;
+    position: static;
+    height: auto;
+    transform: none;
   }
 
   .home-services .flip-card-front {
@@ -835,5 +840,7 @@
   .home-services .flip-card-back {
     transform: none !important;
     position: relative;
+    height: auto;
+    backface-visibility: visible;
   }
 }
